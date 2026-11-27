@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit inicial · site imersivo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ Kit inicial · site imersivo ============
+   Troque as cores em :root pelas da marca. Padrão: fundo claro e vivo,
+   cor da marca só em textos, destaques e dados. */
+:root{
+  --marca:#4b2bb8; --marca-2:#7a5cf0; --destaque:#ff7a45; --destaque-forte:#e8602b;
+  --creme:#f8f3ea; --texto:#24162f; --mut:rgba(36,22,47,.68);
+  --vidro:rgba(255,255,255,.66); --borda:rgba(75,43,184,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--creme)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+body{background:var(--creme);color:var(--texto);font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+body.carregando{overflow:hidden}
+
+/* ---------- camadas ---------- */
+#bg{position:fixed;inset:0;z-index:0;background:var(--creme)}
+#bg::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 80% 60% at 50% 18%,rgba(255,255,255,.75),rgba(255,255,255,0) 70%),
+             radial-gradient(ellipse 70% 40% at 50% 100%,rgba(255,226,180,.35),rgba(255,226,180,0) 70%)}
+#frases{position:fixed;inset:0;z-index:1;pointer-events:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;display:block}
+#conteudo{position:relative;z-index:3}
+#paineis{position:fixed;inset:0;z-index:4;pointer-events:none}
+#ui{position:relative;z-index:5}
+
+/* ---------- frases gigantes ---------- */
+.frase{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:Syne,sans-serif;font-weight:800;text-transform:uppercase;text-align:center;color:var(--marca);
+  font-size:clamp(40px,min(9.6vw,19vh),190px);line-height:.88;letter-spacing:-.045em}
+.frase .linha{display:block;overflow:hidden;padding:0 .05em .02em;white-space:nowrap}
+.frase .linha>span{display:inline-block;will-change:transform}
+.frase .destaque{color:var(--destaque)}   /* cor cheia: com a Syne, contorno mostra linhas internas */
+
+/* ---------- seções (alturas = tempo; bate com js/rolagem.js) ---------- */
+.secao{position:relative}
+#s-abertura{height:150vh}
+#s-transforma{height:250vh}
+#s-conteudo{height:200vh}
+#s-final{height:200vh}
+
+/* ---------- vidro ---------- */
+.legenda,.painel{background:var(--vidro);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--borda);box-shadow:0 18px 50px rgba(75,43,184,.12)}
+.kicker{display:block;font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--destaque-forte);margin-bottom:12px;font-weight:600}
+.legenda{position:absolute;left:4vw;max-width:360px;font-size:15px;line-height:1.65;color:var(--mut);border-radius:14px;padding:18px 20px}
+
+/* ---------- painel ---------- */
+.painel{position:absolute;right:4vw;top:50%;width:min(420px,36vw);border-radius:22px;padding:26px;
+  opacity:0;visibility:hidden;transform:translateY(calc(-50% + var(--sobe,0px)))}
+.p-numero{display:flex;align-items:baseline;gap:12px;margin:4px 0 8px;flex-wrap:wrap}
+.p-numero b{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(44px,4.6vw,72px);letter-spacing:-.03em;line-height:1;color:var(--marca)}
+.p-numero span{font-size:14px;color:var(--mut)}
+.p-texto{font-size:14px;line-height:1.6;color:var(--mut);margin-bottom:14px}
+.p-grafico{width:100%;height:auto;display:block;overflow:visible}
+.p-grafico text{font-family:Inter,sans-serif;font-size:11px;fill:var(--mut)}
+.p-selo{margin-top:12px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--destaque-forte)}
+
+/* ---------- final + botão magnético ---------- */
+.final{position:absolute;right:4vw;top:calc(100vh + 13vh);display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+.btn-magnetico{width:140px;height:140px;border-radius:50%;border:0;background:var(--destaque);color:#fff;
+  font-family:Syne,sans-serif;font-weight:700;font-size:14px;text-transform:uppercase;line-height:1.2;
+  box-shadow:0 22px 50px rgba(255,122,69,.38);cursor:pointer;will-change:transform}
+
+/* ---------- interface ---------- */
+nav{position:fixed;top:0;left:0;right:0;padding:22px 4vw;pointer-events:none;color:var(--marca)}
+.logo{font-family:Syne,sans-serif;font-weight:800;font-size:22px}
+#preloader{position:fixed;inset:0;z-index:10;background:var(--marca);color:#fff;display:flex;align-items:flex-end;justify-content:space-between;padding:4vw}
+.pl-num{font-family:Syne,sans-serif;font-weight:800;font-size:18vw;line-height:.8;letter-spacing:-.04em}
+.pl-txt{font-size:13px;letter-spacing:.2em;text-transform:uppercase;opacity:.8;line-height:1.7}
+
+/* ---------- cursor (só computador) ---------- */
+.cursor{position:fixed;left:0;top:0;z-index:30;pointer-events:none}
+.cursor i{display:block;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--marca);border-radius:50%;transition:transform .35s,background .35s}
+.cursor.sobre-link i{transform:scale(1.9);background:rgba(255,122,69,.14);border-color:var(--destaque)}
+body.com-cursor,body.com-cursor a,body.com-cursor button{cursor:none}
+
+/* ---------- celular ---------- */
+@media (max-width:760px){
+  .frase{font-size:9.4vw}
+  .legenda{right:4vw;max-width:none;font-size:14px}
+  .painel{left:4vw;right:4vw;width:auto;top:auto;bottom:24px;padding:18px;transform:translateY(var(--sobe,0px))}
+  .p-texto{display:none}
+  .final{left:4vw;right:4vw;align-items:center}
+  .btn-magnetico{width:auto;height:42px;padding:0 20px;border-radius:99px;font-size:12px}
+  .btn-magnetico br{display:none}
+}
+
+/* ---------- versão simples ---------- */
+#sem-3d{display:none}
+.sem-animacao #sem-3d,.sem-webgl #sem-3d{display:block;position:relative;z-index:6;max-width:600px;margin:20vh auto;padding:30px;
+  border-radius:20px;background:var(--vidro);border:1px solid var(--borda);line-height:1.7;color:var(--mut)}
+#sem-3d h2{font-family:Syne,sans-serif;font-size:32px;color:var(--marca);margin-bottom:10px}
+.sem-animacao #conteudo,.sem-webgl #conteudo,.sem-animacao #frases,.sem-webgl #frases{display:none}
+
+</style>
+<!-- Three.js com versão fixa (nunca "latest") -->
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body class="carregando">
+
+<!-- ============ CAMADAS DA TELA (de trás para frente) ============ -->
+<!-- 1. fundo (cor animada pela rolagem) -->
+<div id="bg"></div>
+
+<!-- 2. frases gigantes, ATRÁS do 3D -->
+<div id="frases" aria-hidden="true">
+  <h2 class="frase" id="frase-abertura">
+    <span class="linha"><span>Seu objeto</span></span>
+    <span class="linha"><span class="destaque">aqui</span></span>
+  </h2>
+  <h2 class="frase" id="frase-transforma">
+    <span class="linha"><span>Tudo muda</span></span>
+    <span class="linha"><span>com a <span class="destaque">rolagem</span></span></span>
+  </h2>
+  <h2 class="frase" id="frase-final">
+    <span class="linha"><span>Pronto para</span></span>
+    <span class="linha"><span class="destaque">crescer</span></span>
+  </h2>
+</div>
+
+<!-- 3. o 3D (canvas transparente) -->
+<canvas id="gl"></canvas>
+
+<!-- 4. seções que rolam: a ALTURA de cada uma é o "tempo" daquela parte (bate com js/rolagem.js) -->
+<main id="conteudo">
+  <section class="secao" id="s-abertura">
+    <div class="legenda" style="top:calc(100vh - 170px)">
+      <span class="kicker">Kit inicial</span>
+      Troque o objeto, as cores e as frases. Role para ver a história.
+    </div>
+  </section>
+  <section class="secao" id="s-transforma" data-fundo="#efe8ff"></section>
+  <section class="secao" id="s-conteudo" data-fundo="#fff0e4"></section>
+  <section class="secao" id="s-final" data-fundo="#e9f3df">
+    <div class="final">
+      <span class="kicker">Fim da história</span>
+      <button class="btn-magnetico" id="btn-denovo" type="button"><span>Ver de <br>novo</span></button>
+    </div>
+  </section>
+</main>
+
+<!-- 5. painéis de conteúdo (aparecem conforme ESTADO.painel) -->
+<div id="paineis">
+  <section class="painel" id="painel">
+    <span class="kicker">Exemplo de painel</span>
+    <div class="p-numero"><b id="p-num">0</b><span>pessoas alcançadas</span></div>
+    <p class="p-texto">O número conta e o gráfico cresce com a rolagem. Volte e veja desfazer.</p>
+    <svg class="p-grafico" id="p-grafico" viewBox="0 0 300 120"></svg>
+    <div class="p-selo">Dados de exemplo</div>
+  </section>
+</div>
+
+<!-- 6. interface -->
+<div id="ui">
+  <nav><div class="logo">MARCA</div></nav>
+  <div id="preloader"><div class="pl-txt">Carregando<br>a experiência</div><div class="pl-num">0</div></div>
+</div>
+
+<!-- versão simples: só aparece se o 3D ou a internet falharem -->
+<div id="sem-3d">
+  <span class="kicker">Versão simples</span>
+  <h2>Kit inicial</h2>
+  <p>A animação em 3D não carregou (sem internet ou navegador sem 3D). Tente de novo com internet.</p>
+</div>
+
+<script>
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.scrollTo(0, 0);
+  // trava de segurança: se nada carregar em 9 s, mostra a versão simples
+  setTimeout(function () {
+    var pl = document.getElementById('preloader');
+    if (pl && !window.__ABRIU) { pl.remove(); document.body.classList.remove('carregando'); document.body.classList.add('sem-animacao'); }
+  }, 9000);
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="module">
+import * as THREE from 'three';
+
+// ===================== estado.js =====================
+// Estado compartilhado: a rolagem ESCREVE estes números (quase todos de 0 a 1)
+// e o 3D e o painel LEEM a cada quadro. Por isso rolar para trás desfaz tudo sozinho.
+const ESTADO = {
+  entrada: 0,      // 0 → 1 na abertura (depois do preloader)
+  progCamera: 0,   // índice na lista de pontos de câmera (js/camera.js)
+  deforma: 0,      // 0 = esfera calma → 1 = forma líquida agitada
+  cor: 0,          // 0 = cor 1 do objeto → 1 = cor 2
+  painel: 0,       // 0 fechado → 1 aberto (número conta, gráfico cresce)
+  mouseX: 0, mouseY: 0,
+  celular: false,
+  reduzMovimento: matchMedia('(prefers-reduced-motion: reduce)').matches
+};
+
+// ===================== objeto.js =====================
+
+/* =====================================================================
+   OBJETO-HERÓI DE EXEMPLO: uma esfera "líquida".
+   TROQUE pelo objeto do seu site (ver references/receitas.md:
+   "Objeto que cresce", ou um modelo .glb com GLTFLoader).
+   O que vale copiar daqui: geometria criada UMA vez e a deformação feita
+   no shader (onBeforeCompile), controlada por uniforms ligados ao ESTADO.
+   ===================================================================== */
+
+// ruído simplex 3D (Ashima Arts, domínio público)
+const RUIDO = `
+vec3 mod289(vec3 x){return x-floor(x*(1./289.))*289.;}
+vec4 mod289(vec4 x){return x-floor(x*(1./289.))*289.;}
+vec4 permute(vec4 x){return mod289(((x*34.)+1.)*x);}
+vec4 taylorInvSqrt(vec4 r){return 1.79284291400159-.85373472095314*r;}
+float snoise(vec3 v){const vec2 C=vec2(1./6.,1./3.);const vec4 D=vec4(0.,.5,1.,2.);
+vec3 i=floor(v+dot(v,C.yyy));vec3 x0=v-i+dot(i,C.xxx);vec3 g=step(x0.yzx,x0.xyz);vec3 l=1.-g;
+vec3 i1=min(g.xyz,l.zxy);vec3 i2=max(g.xyz,l.zxy);vec3 x1=x0-i1+C.xxx;vec3 x2=x0-i2+C.yyy;vec3 x3=x0-D.yyy;
+i=mod289(i);vec4 p=permute(permute(permute(i.z+vec4(0.,i1.z,i2.z,1.))+i.y+vec4(0.,i1.y,i2.y,1.))+i.x+vec4(0.,i1.x,i2.x,1.));
+float n_=.142857142857;vec3 ns=n_*D.wyz-D.xzx;vec4 j=p-49.*floor(p*ns.z*ns.z);vec4 x_=floor(j*ns.z);vec4 y_=floor(j-7.*x_);
+vec4 x=x_*ns.x+ns.yyyy;vec4 y=y_*ns.x+ns.yyyy;vec4 h=1.-abs(x)-abs(y);vec4 b0=vec4(x.xy,y.xy);vec4 b1=vec4(x.zw,y.zw);
+vec4 s0=floor(b0)*2.+1.;vec4 s1=floor(b1)*2.+1.;vec4 sh=-step(h,vec4(0.));vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy;vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
+vec3 p0=vec3(a0.xy,h.x);vec3 p1=vec3(a0.zw,h.y);vec3 p2=vec3(a1.xy,h.z);vec3 p3=vec3(a1.zw,h.w);
+vec4 norm=taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));p0*=norm.x;p1*=norm.y;p2*=norm.z;p3*=norm.w;
+vec4 m=max(.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.);m=m*m;
+return 42.*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));}`;
+
+function criarObjeto() {
+  const uniformes = { uTempo: { value: 0 }, uDeforma: { value: 0 } };
+  const material = new THREE.MeshPhysicalMaterial({
+    color: '#7a5cf0', roughness: 0.22, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.25, sheen: 0.4
+  });
+  material.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, uniformes);
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', `#include <common>
+        uniform float uTempo; uniform float uDeforma;` + RUIDO + `
+        // empurra o ponto para fora pelo ruído: pouco parado, muito quando ESTADO.deforma = 1
+        vec3 deslocar(vec3 p) {
+          float n = snoise(p * (1.1 + uDeforma * 0.9) + vec3(uTempo * 0.25, uTempo * 0.18, 0.0));
+          return p + normalize(p) * n * (0.07 + uDeforma * 0.34);
+        }`)
+      // recalcula a normal da superfície deformada (senão a luz erra e aparecem bordas pretas)
+      .replace('#include <beginnormal_vertex>', `
+        vec3 refN = abs(normal.y) > 0.99 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 1.0, 0.0);
+        vec3 tanA = normalize(cross(normal, refN));
+        vec3 tanB = normalize(cross(normal, tanA));
+        vec3 p0 = deslocar(position);
+        vec3 objectNormal = normalize(cross(deslocar(position + tanA * 0.01) - p0, deslocar(position + tanB * 0.01) - p0));
+        if (dot(objectNormal, normal) < 0.0) objectNormal = -objectNormal;`)
+      .replace('#include <begin_vertex>', `vec3 transformed = p0;`);
+  };
+  const malha = new THREE.Mesh(new THREE.IcosahedronGeometry(1.25, 64), material);
+  return { malha, material, uniformes };
+}
+
+// ===================== camera.js =====================
+
+/* =====================================================================
+   CÂMERA POR PONTOS: cada momento da história tem um ponto (posição + alvo).
+   ESTADO.progCamera anda de 0 a (n-1) e a câmera desliza numa curva suave.
+   Duas listas: computador e celular (no celular o conteúdo fica embaixo,
+   então o alvo desce e a câmera se afasta).
+   ===================================================================== */
+const PONTOS_PC = [
+  { pos: [0, 0.2, 6.8], alvo: [0, 0, 0] },        // 0 abertura: de frente
+  { pos: [4.2, 1.6, 3.4], alvo: [0, 0, 0] },      // 1 transformação: de lado e de cima
+  { pos: [0.4, 0.3, 6.0], alvo: [1.7, 0, 0] },    // 2 conteúdo: alvo à DIREITA → objeto à esquerda, painel à direita
+  { pos: [-2.5, 1.2, 7.5], alvo: [0, 0.3, 0] }    // 3 final
+];
+const PONTOS_CEL = [
+  { pos: [0, 0.2, 8.5], alvo: [0, 0, 0] },
+  { pos: [6.5, 2.4, 5.4], alvo: [0, 0, 0] },
+  { pos: [0, 0.2, 11], alvo: [0, -1.9, 0] },      // alvo para BAIXO → objeto em cima, painel embaixo
+  { pos: [-3.5, 1.6, 10.5], alvo: [0, 0.3, 0] }
+];
+
+const curvas = (pts) => ({
+  qtd: pts.length,
+  pos: new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p.pos)), false, 'centripetal'),
+  alvo: new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p.alvo)), false, 'centripetal')
+});
+const CURVAS_PC = curvas(PONTOS_PC), CURVAS_CEL = curvas(PONTOS_CEL);
+const _posCam = new THREE.Vector3(), _alvoCam = new THREE.Vector3();
+let mxCam = 0, myCam = 0;
+
+function criarCamera() {
+  return new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.05, 100);
+}
+
+function posicionarCamera(cam) {
+  const c = ESTADO.celular ? CURVAS_CEL : CURVAS_PC;
+  const t = THREE.MathUtils.clamp(ESTADO.progCamera / (c.qtd - 1), 0, 1);
+  c.pos.getPoint(t, _posCam);
+  c.alvo.getPoint(t, _alvoCam);
+  mxCam += (ESTADO.mouseX - mxCam) * 0.04;   // parallax suave do mouse
+  myCam += (ESTADO.mouseY - myCam) * 0.04;
+  const d = _posCam.distanceTo(_alvoCam);
+  _posCam.x += mxCam * d * 0.06;
+  _posCam.y += myCam * d * 0.035;
+  cam.position.copy(_posCam);
+  cam.lookAt(_alvoCam);
+}
+
+// ===================== efeitos.js =====================
+
+/* =====================================================================
+   EFEITOS: partículas, preloader, cursor e botão magnético.
+   ===================================================================== */
+
+// Partículas subindo devagar (em fundo claro: NormalBlending; a aditiva some no claro)
+function criarParticulas(qtd = 220) {
+  const pos = new Float32Array(qtd * 3), vel = new Float32Array(qtd), fase = new Float32Array(qtd);
+  for (let i = 0; i < qtd; i++) {
+    const a = Math.random() * 6.283, r = 1.8 + Math.random() * 3.5;
+    pos.set([Math.cos(a) * r, Math.random() * 6 - 3, Math.sin(a) * r], i * 3);
+    vel[i] = 0.1 + Math.random() * 0.25; fase[i] = Math.random() * 6.283;
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('aVel', new THREE.BufferAttribute(vel, 1));
+  g.setAttribute('aFase', new THREE.BufferAttribute(fase, 1));
+  const uniformes = { uTempo: { value: 0 }, uOpacidade: { value: 0 }, uPixel: { value: 1 } };
+  const mat = new THREE.ShaderMaterial({
+    uniforms: uniformes, transparent: true, depthWrite: false, blending: THREE.NormalBlending,
+    vertexShader: `attribute float aVel; attribute float aFase; uniform float uTempo; uniform float uPixel; varying float vA; varying float vF;
+      void main(){ vec3 p = position; p.y = mod(position.y + 3.0 + uTempo * aVel, 6.0) - 3.0;
+        p.x += sin(uTempo * .5 + aFase) * .2;
+        vec4 mv = modelViewMatrix * vec4(p, 1.0); gl_Position = projectionMatrix * mv;
+        gl_PointSize = uPixel * 30.0 / -mv.z; vA = 1.0 - smoothstep(1.8, 3.0, abs(p.y)); vF = aFase; }`,
+    fragmentShader: `uniform float uOpacidade; varying float vA; varying float vF;
+      void main(){ float a = smoothstep(.5, 0., length(gl_PointCoord - .5));
+        vec3 c = mix(vec3(1., .62, .3), vec3(.48, .36, .94), step(3.6, vF));
+        gl_FragColor = vec4(c, a * vA * uOpacidade); }`
+  });
+  const pontos = new THREE.Points(g, mat);
+  pontos.frustumCulled = false;
+  return { pontos, uniformes };
+}
+
+// Preloader: conta até ~86% enquanto carrega, completa e a cortina sobe
+function iniciarPreloader(pronto, aoAbrir) {
+  const el = document.getElementById('preloader');
+  if (!el) { aoAbrir(); return; }
+  const num = el.querySelector('.pl-num'), cont = { v: 0 };
+  const mostrar = () => { num.textContent = Math.round(cont.v); };
+  gsap.to(cont, { v: 86, duration: 1.4, ease: 'power2.out', onUpdate: mostrar });
+  const minimo = new Promise((r) => setTimeout(r, 1400));
+  const limite = new Promise((r) => setTimeout(r, 4000));
+  Promise.all([Promise.race([pronto, limite]), minimo]).then(() => {
+    gsap.timeline()
+      .to(cont, { v: 100, duration: 0.45, onUpdate: mostrar, overwrite: true })
+      .to(el, { yPercent: -100, duration: 1.1, ease: 'expo.inOut' }, '+=0.1')
+      .add(aoAbrir, '-=0.6')
+      .add(() => el.remove());
+  });
+}
+
+// Cursor próprio: só com mouse e sem "reduzir movimento"
+function iniciarCursor(reduzMovimento) {
+  if (reduzMovimento || !matchMedia('(pointer: fine)').matches) return;
+  const c = document.createElement('div');
+  c.className = 'cursor'; c.innerHTML = '<i></i>';
+  document.body.appendChild(c); document.body.classList.add('com-cursor');
+  let x = -100, y = -100, cx = x, cy = y;
+  addEventListener('mousemove', (e) => { x = e.clientX; y = e.clientY; });
+  document.addEventListener('mouseover', (e) => c.classList.toggle('sobre-link', !!e.target.closest('a, button')));
+  gsap.ticker.add(() => { cx += (x - cx) * 0.2; cy += (y - cy) * 0.2; c.style.transform = `translate(${cx}px, ${cy}px)`; });
+}
+
+// Botão magnético: puxado pelo mouse, volta com elástico
+function iniciarBotaoMagnetico(botao, aoClicar) {
+  if (!botao) return;
+  botao.addEventListener('click', aoClicar);
+  if (!matchMedia('(pointer: fine)').matches) return;
+  botao.addEventListener('mousemove', (e) => {
+    const r = botao.getBoundingClientRect();
+    gsap.to(botao, { x: (e.clientX - r.left - r.width / 2) * 0.35, y: (e.clientY - r.top - r.height / 2) * 0.35, duration: 0.4 });
+  });
+  botao.addEventListener('mouseleave', () => gsap.to(botao, { x: 0, y: 0, duration: 0.9, ease: 'elastic.out(1, 0.4)' }));
+}
+
+// ===================== painel.js =====================
+
+/* =====================================================================
+   PAINEL em função de ESTADO.painel (0 → 1):
+     0,00–0,35 aparece · 0,30–0,90 número conta · 0,55–1,00 barras crescem
+   Para gráficos que "nascem" do 3D, veja a receita "Folhas que viram gráfico".
+   ===================================================================== */
+const VALORES = [['jan', 32], ['fev', 48], ['mar', 41], ['abr', 66], ['mai', 80]];   // DADOS DE EXEMPLO
+const TOTAL = 1284;                                                                  // DADO DE EXEMPLO
+const NS = 'http://www.w3.org/2000/svg';
+const limitarP = (v) => Math.min(1, Math.max(0, v));
+const suaveP = (v) => v * v * (3 - 2 * v);
+let elPainel, elNum, barras = [];
+
+function criarPainel() {
+  elPainel = document.getElementById('painel');
+  elNum = document.getElementById('p-num');
+  const svg = document.getElementById('p-grafico');
+  const max = Math.max(...VALORES.map((v) => v[1])), passo = 300 / VALORES.length, base = 100;
+  barras = VALORES.map(([rotulo, valor], i) => {
+    const cx = passo * (i + 0.5), h = (valor / max) * 86;
+    const r = document.createElementNS(NS, 'rect');
+    Object.entries({ x: cx - 18, y: base, width: 36, height: 0, rx: 5, fill: i === VALORES.length - 1 ? '#ff7a45' : '#4b2bb8' })
+      .forEach(([k, v]) => r.setAttribute(k, v));
+    const t = document.createElementNS(NS, 'text');
+    Object.entries({ x: cx, y: 116, 'text-anchor': 'middle' }).forEach(([k, v]) => t.setAttribute(k, v));
+    t.textContent = rotulo;
+    svg.append(r, t);
+    return { r, h, base };
+  });
+}
+
+function atualizarPainel() {
+  const v = ESTADO.painel;
+  if (v <= 0.001) { elPainel.style.visibility = 'hidden'; return; }
+  const entrada = suaveP(limitarP(v / 0.35));
+  elPainel.style.visibility = 'visible';
+  elPainel.style.opacity = entrada.toFixed(3);
+  elPainel.style.setProperty('--sobe', `${((1 - entrada) * 28).toFixed(1)}px`);
+  elNum.textContent = Math.round(TOTAL * suaveP(limitarP((v - 0.3) / 0.6))).toLocaleString('pt-BR');
+  barras.forEach((b, i) => {
+    const p = suaveP(limitarP((v - 0.55 - i * 0.05) / 0.3));
+    b.r.setAttribute('height', (b.h * p).toFixed(1));
+    b.r.setAttribute('y', (b.base - b.h * p).toFixed(1));
+  });
+}
+
+// ===================== rolagem.js =====================
+
+/* =====================================================================
+   ROTEIRO DA ROLAGEM: UMA linha do tempo, presa à página inteira.
+   Posições e durações em vh, casadas com as alturas das seções no CSS:
+     #s-abertura   150vh →   0 a 150
+     #s-transforma 250vh → 150 a 400
+     #s-conteudo   200vh → 400 a 600
+     #s-final      200vh → 600 a 700 (a última tela não rola)
+   Ao criar uma seção: some as alturas e ajuste FIM_DA_ROLAGEM.
+   ===================================================================== */
+const FIM_DA_ROLAGEM = 700;
+
+function iniciarRolagem() {
+  gsap.registerPlugin(ScrollTrigger);
+  let lenis = null;
+  if (window.Lenis && !ESTADO.reduzMovimento) {
+    lenis = new Lenis({ lerp: 0.09 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((t) => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  // letras escondidas abaixo da linha (150%, não 110%: acentos vazam)
+  gsap.set('#frase-transforma .linha > span, #frase-final .linha > span', { yPercent: 150 });
+  const fundo = (id) => document.getElementById(id).dataset.fundo;
+
+  gsap.timeline({
+    defaults: { ease: 'none' },
+    scrollTrigger: { trigger: '#conteudo', start: 'top top', end: 'bottom bottom', scrub: 0.8 }
+  })
+    // --- abertura → transformação ---
+    .to('#frase-abertura .linha > span', { yPercent: -150, duration: 40, stagger: 8, ease: 'power2.in' }, 95)
+    .to('#bg', { backgroundColor: fundo('s-transforma'), duration: 70 }, 110)
+    .to(ESTADO, { progCamera: 1, duration: 200, ease: 'power1.inOut' }, 60)
+    .to(ESTADO, { deforma: 1, duration: 220 }, 160)
+    .to(ESTADO, { cor: 1, duration: 180 }, 200)
+    .to('#frase-transforma .linha > span', { yPercent: 0, duration: 45, stagger: 12, ease: 'power2.out' }, 170)
+    .to('#frase-transforma .linha > span', { yPercent: -150, duration: 40, stagger: 8, ease: 'power2.in' }, 370)
+    // --- conteúdo: câmera para, painel abre e fecha ---
+    .to('#bg', { backgroundColor: fundo('s-conteudo'), duration: 60 }, 380)
+    .to(ESTADO, { progCamera: 2, duration: 90, ease: 'power1.inOut' }, 380)
+    .to(ESTADO, { deforma: 0.3, duration: 70 }, 400)
+    .to(ESTADO, { painel: 1, duration: 50 }, 470)
+    .to(ESTADO, { painel: 0, duration: 25 }, 570)
+    // --- final ---
+    .to('#bg', { backgroundColor: fundo('s-final'), duration: 60 }, 580)
+    .to(ESTADO, { progCamera: 3, duration: 100, ease: 'power1.inOut' }, 590)
+    .to(ESTADO, { cor: 0.4, duration: 80 }, 600)
+    .to('#frase-final .linha > span', { yPercent: 0, duration: 45, stagger: 12, ease: 'power2.out' }, 620)
+    .set({}, {}, FIM_DA_ROLAGEM);   // fixa o tamanho total da linha do tempo
+
+  return lenis;
+}
+
+// Entrada: roda quando a cortina do preloader sobe
+function animarEntrada() {
+  gsap.timeline()
+    .from('#frase-abertura .linha > span', { yPercent: 150, duration: 1.4, stagger: 0.12, ease: 'expo.out' })
+    .to(ESTADO, { entrada: 1, duration: 2.2, ease: 'expo.out' }, 0.1)
+    .from('.legenda, nav', { opacity: 0, y: 16, duration: 1, stagger: 0.08 }, 0.5);
+}
+
+// ===================== main.js =====================
+
+/* =====================================================================
+   LIGA TUDO: 3D, painel, rolagem, preloader, cursor, botão.
+   ===================================================================== */
+const COR_1 = new THREE.Color('#7a5cf0'), COR_2 = new THREE.Color('#ff7a45');
+
+function iniciar3D() {
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true, alpha: true });
+  } catch (erro) {
+    document.body.classList.add('sem-webgl');   // sem 3D: mostra a versão simples
+    return;
+  }
+  renderer.setClearColor(0x000000, 0);          // transparente: as frases aparecem ATRÁS do 3D
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
+  const cena = new THREE.Scene();
+  const camera = criarCamera();
+  // luz de dia: céu claro, sol quente, contraluz colorida
+  cena.add(new THREE.HemisphereLight('#ffffff', '#d9cfe8', 1.6));
+  const sol = new THREE.DirectionalLight('#fff1dc', 2.6); sol.position.set(4, 6, 5);
+  const contraluz = new THREE.DirectionalLight('#b9a6ff', 2.2); contraluz.position.set(-5, 2, -4);
+  cena.add(sol, contraluz);
+
+  const objeto = criarObjeto();
+  const particulas = criarParticulas();
+  cena.add(objeto.malha, particulas.pontos);
+
+  function redimensionar() {
+    ESTADO.celular = innerWidth < 760;
+    renderer.setPixelRatio(Math.min(devicePixelRatio, ESTADO.celular ? 1.5 : 2));
+    renderer.setSize(innerWidth, innerHeight, false);
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+    particulas.uniformes.uPixel.value = renderer.getPixelRatio() * innerHeight / 900;
+  }
+  addEventListener('resize', redimensionar);
+  redimensionar();
+
+  const relogio = new THREE.Clock();
+  function quadro() {
+    const t = ESTADO.reduzMovimento ? 0 : relogio.getElapsedTime();
+    objeto.uniformes.uTempo.value = t;
+    objeto.uniformes.uDeforma.value = ESTADO.deforma;
+    objeto.material.color.lerpColors(COR_1, COR_2, ESTADO.cor);
+    objeto.malha.scale.setScalar(Math.max(ESTADO.entrada, 0.001));
+    objeto.malha.rotation.y = t * 0.15 + ESTADO.progCamera * 0.4;
+    particulas.uniformes.uTempo.value = t;
+    particulas.uniformes.uOpacidade.value = ESTADO.entrada * 0.85;
+    posicionarCamera(camera);
+    atualizarPainel();
+    renderer.render(cena, camera);
+  }
+  // só para testes: tempo médio de um quadro (ms). Limite para 60 fps: 16,7 ms
+  window.__medirQuadro = (n = 60) => {
+    const gl = renderer.getContext(), t0 = performance.now();
+    for (let i = 0; i < n; i++) quadro();
+    gl.finish();
+    return +((performance.now() - t0) / n).toFixed(2);
+  };
+  renderer.setAnimationLoop(quadro);
+}
+
+addEventListener('mousemove', (e) => {
+  ESTADO.mouseX = (e.clientX / innerWidth - 0.5) * 2;
+  ESTADO.mouseY = -(e.clientY / innerHeight - 0.5) * 2;
+});
+
+criarPainel();
+iniciar3D();
+window.__ABRIU = true;      // avisa a trava de segurança do index.html
+window.__ESTADO = ESTADO;   // só para testes (leia campo a campo; o objeto inteiro não vira JSON)
+
+if (window.gsap && window.ScrollTrigger) {
+  const lenis = iniciarRolagem();
+  window.__lenis = lenis;   // só para testes
+  if (lenis) lenis.stop();
+  iniciarPreloader(document.fonts ? document.fonts.ready : Promise.resolve(), () => {
+    document.body.classList.remove('carregando');
+    if (lenis) lenis.start();
+    ScrollTrigger.refresh();
+    animarEntrada();
+  });
+  iniciarCursor(ESTADO.reduzMovimento);
+  iniciarBotaoMagnetico(document.getElementById('btn-denovo'), () => {
+    if (lenis) lenis.scrollTo(0, { duration: 4 }); else scrollTo({ top: 0, behavior: 'smooth' });
+  });
+} else {
+  document.getElementById('preloader')?.remove();
+  document.body.classList.remove('carregando');
+  document.body.classList.add('sem-animacao');
+}
+</script>
+</body>
+</html>

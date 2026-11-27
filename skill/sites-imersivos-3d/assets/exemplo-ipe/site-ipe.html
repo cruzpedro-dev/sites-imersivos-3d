@@ -1,0 +1,1473 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viveiro Exemplo · O Ipê</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ============ Exemplo: o Ipê (Viveiro Exemplo, empresa fictícia) ============
+   Paleta: tudo CLARO e VIVO.
+   - Natureza (fundos, madeira, flores): tons naturais e luminosos.
+   - Cores da marca (verde-escuro, amarelo-ipê, terracota) só em textos, destaques, dados e gráficos.
+*/
+:root{
+  --marca:#1F5135; --ouro:#E0A40B; --terra:#C8553D; --terra-forte:#A8432F;
+  --creme:#f8f3ea; --texto:#1c2a20; --mut:rgba(28,42,32,.68);
+  --vidro:rgba(255,255,255,.66); --borda:rgba(31,81,53,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--creme)}
+html.lenis, html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+body{background:var(--creme);color:var(--texto);font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+body.carregando{overflow:hidden}
+::selection{background:var(--terra);color:#fff}
+
+/* ---------- camadas da tela ---------- */
+#bg{position:fixed;inset:0;z-index:0;background:var(--creme)}
+/* luz suave de "manhã" por cima da cor de fundo */
+#bg::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 80% 60% at 50% 18%,rgba(255,255,255,.75),rgba(255,255,255,0) 70%),
+             radial-gradient(ellipse 70% 40% at 50% 100%,rgba(255,226,180,.35),rgba(255,226,180,0) 70%)}
+#frases{position:fixed;inset:0;z-index:1;pointer-events:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;display:block}
+#conteudo{position:relative;z-index:3}
+#paineis{position:fixed;inset:0;z-index:4;pointer-events:none}
+#ui{position:relative;z-index:5}
+
+/* ---------- frases gigantes (verde-escuro, destaque em terracota) ---------- */
+.frase{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:Syne,sans-serif;font-weight:800;text-transform:uppercase;text-align:center;
+  font-size:clamp(40px,min(9.6vw,19vh),190px);line-height:.88;letter-spacing:-.045em;color:var(--marca)}
+.frase .linha{display:block;overflow:hidden;padding:0 .05em .02em;white-space:nowrap}
+.frase .linha>span{display:inline-block;will-change:transform}
+/* destaque (o efeito "só contorno" mostra linhas internas da fonte Syne, por isso cor cheia) */
+.frase .contorno{color:var(--terra)}
+/* nomes dos galhos: uma linha só, menor (VOLUNTÁRIOS tem 11 letras), com o número pequeno em cima */
+.frase-galho{font-size:clamp(34px,min(7.6vw,17vh),170px)}
+.frase-galho small{display:block;font-family:Inter,sans-serif;font-weight:500;font-size:14px;letter-spacing:.3em;
+  margin-bottom:.6em;color:var(--terra-forte)}
+
+/* ---------- seções (a altura define quanto tempo cada parte dura; bate com js/rolagem.js) ---------- */
+.secao{position:relative}
+#s-semente{height:150vh}
+#s-tronco{height:300vh}
+.secao-galho{height:200vh}
+#s-copa{height:200vh}
+.legenda-galho{top:60vh}
+
+/* ---------- vidro claro: legendas, rótulos, painéis ---------- */
+.legenda,.em-breve,.rotulo,.painel{background:var(--vidro);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--borda);box-shadow:0 18px 50px rgba(31,81,53,.12)}
+.kicker{display:block;font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--terra-forte);margin-bottom:12px;font-weight:600}
+.legenda{position:absolute;left:4vw;max-width:360px;font-size:15px;line-height:1.65;color:var(--mut);border-radius:14px;padding:18px 20px}
+.legenda b{color:var(--marca);font-weight:600}
+.legenda-inicial{top:calc(100vh - 170px)}
+.legenda-tronco{top:150vh}
+.dica-rolar{position:absolute;right:4vw;top:calc(100vh - 110px);display:flex;align-items:center;gap:12px;
+  font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.dica-rolar i{display:block;width:1px;height:56px;background:rgba(31,81,53,.18);position:relative;overflow:hidden}
+.dica-rolar i::after{content:"";position:absolute;left:0;top:-100%;width:100%;height:100%;background:var(--terra);animation:cair 1.8s infinite}
+@keyframes cair{to{top:100%}}
+.em-breve{position:absolute;left:4vw;bottom:12vh;max-width:380px;font-size:15px;line-height:1.65;color:var(--mut);border-radius:14px;padding:18px 20px}
+
+/* ---------- rótulos: seguem a ponta de cada galho na tela ---------- */
+.rotulo{position:absolute;left:0;top:0;display:flex;align-items:center;gap:10px;opacity:0;will-change:transform,opacity;
+  font-size:13px;font-weight:500;letter-spacing:.04em;color:var(--texto);white-space:nowrap;
+  border-radius:99px;padding:6px 14px 6px 8px;margin:-16px 0 0 -9px}
+.rotulo b{font-family:Syne,sans-serif;font-weight:700;color:var(--terra-forte)}
+.rotulo i{width:10px;height:10px;border-radius:50%;background:var(--terra);position:relative;flex:none}
+.rotulo i::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--terra);animation:pulso 1.8s infinite}
+@keyframes pulso{from{transform:scale(.4);opacity:1}to{transform:scale(1.6);opacity:0}}
+
+/* ---------- painéis de dados (Camada 3) ---------- */
+.painel{position:absolute;right:4vw;top:50%;width:min(430px,36vw);border-radius:22px;padding:26px 26px 20px;
+  opacity:0;visibility:hidden;transform:translateY(calc(-50% + var(--sobe,0px)));color:var(--texto)}
+.p-numero{display:flex;align-items:baseline;gap:12px;margin:4px 0 8px;flex-wrap:wrap}
+.p-numero b{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(44px,4.6vw,72px);letter-spacing:-.03em;line-height:1;color:var(--marca)}
+.p-numero span{font-size:14px;color:var(--mut)}
+.p-texto{font-size:14px;line-height:1.6;color:var(--mut);margin-bottom:16px}
+.p-grafico{width:100%;height:auto;display:block;overflow:visible}
+.p-grafico text{font-family:Inter,sans-serif;font-size:10.5px;fill:rgba(28,42,32,.6)}
+.p-grafico .valor{fill:var(--texto);font-weight:600}
+.p-grafico .eixo{stroke:rgba(31,81,53,.18)}
+.p-grafico .trilho{stroke:rgba(31,81,53,.08)}
+.p-grafico .area{fill:url(#grad-area)}
+.p-selo{margin-top:12px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--terra-forte)}
+
+/* ---------- interface ---------- */
+nav{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;
+  padding:22px 4vw;pointer-events:none;color:var(--marca)}
+.logo{font-family:Syne,sans-serif;font-weight:800;font-size:22px;letter-spacing:-.02em}
+.logo small{font-family:Inter,sans-serif;font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-left:10px;opacity:.75}
+.menu{display:flex;gap:6px;pointer-events:auto}
+.menu a{font-size:12px;font-weight:500;letter-spacing:.06em;color:var(--marca);text-decoration:none;padding:7px 12px;border-radius:99px;
+  border:1px solid transparent;transition:background .3s,border-color .3s,color .3s}
+.menu a b{font-family:Syne,sans-serif;color:var(--terra-forte);margin-right:5px}
+.menu a:hover,.menu a.ativo{background:var(--vidro);border-color:var(--borda)}
+.selo{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:600;
+  background:rgba(255,255,255,.7);border:1px solid var(--terra);color:var(--terra-forte);padding:6px 14px;border-radius:99px;
+  backdrop-filter:blur(6px);white-space:nowrap}
+
+/* ---------- final: texto + botão magnético (aparece na última tela) ---------- */
+.final{position:absolute;right:4vw;top:calc(100vh + 13vh);max-width:300px;display:flex;flex-direction:column;
+  align-items:flex-end;gap:14px;text-align:right;font-size:15px;line-height:1.6;color:var(--mut)}
+.final .kicker{margin:0}
+.btn-magnetico{width:150px;height:150px;border-radius:50%;border:0;background:var(--terra);color:#fff;margin-top:6px;
+  font-family:Syne,sans-serif;font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;line-height:1.2;
+  box-shadow:0 22px 50px rgba(200,85,61,.38);cursor:pointer;will-change:transform;transition:background .3s}
+.btn-magnetico:hover{background:var(--terra-forte)}
+
+/* ---------- cursor personalizado (só computador) ---------- */
+.cursor{position:fixed;left:0;top:0;z-index:30;pointer-events:none}
+.cursor i{display:block;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--marca);border-radius:50%;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),background .35s,border-color .35s}
+.cursor i::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--terra)}
+.cursor.sobre-link i{transform:scale(1.9);background:rgba(200,85,61,.14);border-color:var(--terra)}
+body.com-cursor,body.com-cursor a,body.com-cursor button{cursor:none}
+
+/* ---------- versão simples (sem internet ou sem 3D) ---------- */
+#sem-3d{display:none}
+.sem-animacao #sem-3d,.sem-webgl #sem-3d{display:block;position:relative;z-index:6;max-width:620px;margin:20vh auto;padding:30px;
+  border-radius:20px;background:var(--vidro);border:1px solid var(--borda);font-size:15px;line-height:1.7;color:var(--mut)}
+#sem-3d h2{font-family:Syne,sans-serif;font-weight:800;font-size:34px;color:var(--marca);margin-bottom:12px}
+#sem-3d p+p{margin-top:10px}
+#sem-3d b{color:var(--marca)}
+.sem-animacao #conteudo,.sem-webgl #conteudo,.sem-webgl #frases,.sem-animacao .menu,.sem-webgl .menu{display:none}
+
+#preloader{position:fixed;inset:0;z-index:10;background:var(--marca);color:#fff;display:flex;align-items:flex-end;justify-content:space-between;padding:4vw}
+.pl-num{font-family:Syne,sans-serif;font-weight:800;font-size:18vw;line-height:.8;letter-spacing:-.04em}
+.pl-txt{font-size:13px;letter-spacing:.2em;text-transform:uppercase;opacity:.8;line-height:1.7}
+
+/* ---------- celular ---------- */
+@media (max-width:1100px){ .menu a span{display:none} }
+@media (max-width:760px){
+  .frase{font-size:8.8vw}
+  .frase-galho{font-size:7.4vw}
+  .rotulo{font-size:11px}
+  .legenda,.em-breve{right:4vw;max-width:none;font-size:14px}
+  .dica-rolar{display:none}
+  .logo small{display:none}
+  .menu{display:none}
+  .painel{left:4vw;right:4vw;width:auto;top:auto;bottom:62px;padding:18px;transform:translateY(var(--sobe,0px))}
+  .p-texto{display:none}
+  .p-numero b{font-size:40px}
+  .final{left:4vw;right:4vw;max-width:none;align-items:center;text-align:center;top:calc(100vh + 10vh);gap:10px}
+  .final p{display:none}
+  .btn-magnetico{width:auto;height:42px;padding:0 20px;border-radius:99px;font-size:12px}
+  .btn-magnetico br{display:none}
+  #frases #frase-copa{font-size:9.6vw}
+}
+/* a frase final fica embaixo: a copa e os rótulos ficam livres em cima */
+#frase-copa{justify-content:flex-end;padding-bottom:9vh;font-size:clamp(36px,min(8vw,15vh),160px)}
+@media (prefers-reduced-motion:reduce){ .dica-rolar i::after{animation:none} }
+
+/* ---------- sem animação (sem internet ou sem 3D): página continua legível ---------- */
+.sem-animacao #frases{display:none}
+
+</style>
+<!-- Onde buscar o Three.js (3D). Versão fixa, para nada mudar sozinho. -->
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body class="carregando">
+
+<!-- ============ CAMADAS DA TELA (de trás para frente) ============ -->
+
+<!-- 1. Fundo: a cor muda com a rolagem -->
+<div id="bg"></div>
+
+<!-- 2. Frases gigantes: ficam ATRÁS da árvore -->
+<div id="frases" aria-hidden="true">
+  <h2 class="frase" id="frase-semente">
+    <span class="linha"><span>Toda</span></span>
+    <span class="linha"><span class="contorno">grande</span></span>
+    <span class="linha"><span class="contorno">árvore</span></span>
+  </h2>
+  <h2 class="frase" id="frase-tronco">
+    <span class="linha"><span>Raízes que</span></span>
+    <span class="linha"><span>sustentam</span></span>
+  </h2>
+  <!-- uma frase por galho -->
+  <h2 class="frase frase-galho" id="frase-galho-1"><span class="linha"><span><small>01</small>Mudas</span></span></h2>
+  <h2 class="frase frase-galho" id="frase-galho-2"><span class="linha"><span><small>02</small>Áreas</span></span></h2>
+  <h2 class="frase frase-galho" id="frase-galho-3"><span class="linha"><span><small>03</small>Saúde</span></span></h2>
+  <h2 class="frase frase-galho" id="frase-galho-4"><span class="linha"><span><small>04</small>Avaliações</span></span></h2>
+  <h2 class="frase frase-galho" id="frase-galho-5"><span class="linha"><span><small>05</small>Voluntários</span></span></h2>
+  <h2 class="frase" id="frase-copa">
+    <span class="linha"><span>Crescer</span></span>
+    <span class="linha"><span>é o que</span></span>
+    <span class="linha"><span class="contorno">nos move</span></span>
+  </h2>
+</div>
+
+<!-- 3. O 3D (canvas transparente): árvore, semente, partículas -->
+<canvas id="gl"></canvas>
+
+<!-- 4. Conteúdo que rola (as seções dão o "tempo" da história) -->
+<main id="conteudo">
+  <section class="secao" id="s-semente">
+    <div class="legenda legenda-inicial">
+      <span class="kicker">Viveiro Exemplo</span>
+      Toda grande árvore começa <b>pequena</b>. Role a página e veja a semente virar ipê.
+    </div>
+    <div class="dica-rolar"><i></i>Role para plantar</div>
+  </section>
+
+  <section class="secao" id="s-tronco">
+    <div class="legenda legenda-tronco">
+      <span class="kicker">Nossas raízes</span>
+      O ipê cresce devagar, com <b>raízes fundas</b> e tronco firme,
+      e no fim do inverno se cobre de flores amarelas.
+    </div>
+  </section>
+
+  <!-- Um galho por seção. data-fundo = cor de fundo daquela parte (tons claros e naturais). -->
+  <section class="secao secao-galho" id="s-galho-1" data-fundo="#fbf3d6">
+    <div class="legenda legenda-galho"><span class="kicker">Galho 01 · Mudas</span>
+      Quantas mudas foram plantadas, por espécie.</div>
+  </section>
+  <section class="secao secao-galho" id="s-galho-2" data-fundo="#fff0e4">
+    <div class="legenda legenda-galho"><span class="kicker">Galho 02 · Áreas</span>
+      Onde plantamos: na cidade e no campo.</div>
+  </section>
+  <section class="secao secao-galho" id="s-galho-3" data-fundo="#e4f1f5">
+    <div class="legenda legenda-galho"><span class="kicker">Galho 03 · Saúde</span>
+      Quantas mudas vingaram, mês a mês.</div>
+  </section>
+  <section class="secao secao-galho" id="s-galho-4" data-fundo="#fbf2d4">
+    <div class="legenda legenda-galho"><span class="kicker">Galho 04 · Avaliações</span>
+      O que os voluntários acharam de cada mutirão.</div>
+  </section>
+  <section class="secao secao-galho" id="s-galho-5" data-fundo="#eef5e6">
+    <div class="legenda legenda-galho"><span class="kicker">Galho 05 · Voluntários</span>
+      Quem planta, e em quantos mutirões cada um participou.</div>
+  </section>
+
+  <section class="secao" id="s-copa">
+    <!-- fim da história -->
+    <div class="final">
+      <span class="kicker">Viveiro Exemplo · empresa fictícia</span>
+      <p>Uma árvore que cresce com cada muda, cada área e cada voluntário.</p>
+      <button class="btn-magnetico" id="btn-denovo" type="button"><span>Ver crescer <br>de novo</span></button>
+    </div>
+  </section>
+</main>
+
+<!-- Versão simples: aparece só se o 3D ou a internet falharem -->
+<div id="sem-3d">
+  <span class="kicker">Versão simples</span>
+  <h2>O ipê do Viveiro Exemplo</h2>
+  <p>A animação em 3D não carregou (sem internet ou navegador sem suporte a 3D).
+     O site conta a história de um ipê: da semente ao tronco, com cinco galhos:
+     <b>Mudas</b>, <b>Áreas</b>, <b>Saúde</b>, <b>Avaliações</b> e <b>Voluntários</b>,
+     cada um com um painel de dados de exemplo.</p>
+  <p>Tente abrir de novo com internet, no Edge ou no Chrome.</p>
+</div>
+
+<!-- 5. Painéis de dados (camada 3) e rótulos que seguem a ponta de cada galho -->
+<div id="paineis">
+  <div class="rotulo" data-galho="1"><i></i><b>01</b>Mudas</div>
+  <div class="rotulo" data-galho="2"><i></i><b>02</b>Áreas</div>
+  <div class="rotulo" data-galho="3"><i></i><b>03</b>Saúde</div>
+  <div class="rotulo" data-galho="4"><i></i><b>04</b>Avaliações</div>
+  <div class="rotulo" data-galho="5"><i></i><b>05</b>Voluntários</div>
+</div>
+
+<!-- 6. Interface: menu, selo, preloader -->
+<div id="ui">
+  <nav>
+    <div class="logo">Viveiro <small>Exemplo</small></div>
+    <!-- menu: leva direto ao painel de cada galho -->
+    <div class="menu">
+      <a href="#s-galho-1" data-galho="1"><b>01</b><span>Mudas</span></a>
+      <a href="#s-galho-2" data-galho="2"><b>02</b><span>Áreas</span></a>
+      <a href="#s-galho-3" data-galho="3"><b>03</b><span>Saúde</span></a>
+      <a href="#s-galho-4" data-galho="4"><b>04</b><span>Avaliações</span></a>
+      <a href="#s-galho-5" data-galho="5"><b>05</b><span>Voluntários</span></a>
+    </div>
+  </nav>
+  <div class="selo">Exemplo · empresa e dados fictícios</div>
+  <div id="preloader">
+    <div class="pl-txt">Viveiro Exemplo<br>plantando o ipê</div>
+    <div class="pl-num">0</div>
+  </div>
+</div>
+
+<script>
+  // Sempre começar do topo ao recarregar.
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.scrollTo(0, 0);
+  // Segurança: se o 3D ou a internet falharem, não deixar a tela presa no preloader.
+  setTimeout(function () {
+    var pl = document.getElementById('preloader');
+    if (pl && !window.__ABRIU) {
+      pl.remove();
+      document.body.classList.remove('carregando');
+      document.body.classList.add('sem-animacao');
+    }
+  }, 9000);
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+// ===================== estado.js =====================
+// Estado compartilhado: a rolagem ESCREVE aqui e o 3D LÊ a cada quadro.
+// Assim as duas partes não dependem uma da outra.
+const ESTADO = {
+  entrada: 0,      // 0 → 1 na abertura (depois do preloader)
+  progCamera: 0,   // posição na lista de pontos de câmera:
+                   //   0 semente · 1 início do tronco · 2 tronco inteiro · 3–7 galhos 1–5 · 8 visão geral
+  semente: 1,      // 1 = semente visível e brilhando, 0 = sumiu (virou árvore)
+  crescer: 0,      // 0 → 1: crescimento das raízes e do tronco
+  // os cinco galhos principais: crescer (0 → 1), luz (0 apagado, 1 aceso)
+  // e painel (0 fechado → 1 aberto: as folhas voam e viram o gráfico)
+  galhos: [0, 1, 2, 3, 4].map(() => ({ crescer: 0, luz: 0, painel: 0 })),
+  visaoGeral: 0,   // 0 → 1 no fim: câmera longe e todos os nomes visíveis
+  mouseX: 0,       // -1 a 1
+  mouseY: 0,       // -1 a 1
+  celular: false,
+  reduzMovimento: matchMedia('(prefers-reduced-motion: reduce)').matches
+};
+
+// ===================== dados-exemplo.js =====================
+// =====================================================================
+// TODOS os números do site ficam aqui.
+// São FICTÍCIOS (o "Viveiro Exemplo" não existe), só para o teste visual.
+// Para trocar um número, mude aqui e rode: python gerar_versao_unica.py
+//
+// grafico.tipo: 'barras' | 'rosca' | 'linha'
+// =====================================================================
+const DADOS = [
+  {
+    nome: 'Mudas', numero: 12480, unidade: 'mudas plantadas',
+    texto: 'Mudas plantadas no ano, por espécie nativa.',
+    grafico: { tipo: 'barras', itens: [['Ipê', 3120], ['Jatobá', 1680], ['Aroeira', 1940], ['Pau-brasil', 1380], ['Jacarandá', 1250], ['Quaresmeira', 900], ['Outras', 2210]] }
+  },
+  {
+    nome: 'Áreas', numero: 146, unidade: 'áreas reflorestadas',
+    texto: 'Onde as mudas foram plantadas: cidade ou campo.',
+    grafico: { tipo: 'rosca', itens: [['Urbanas', 92], ['Rurais', 54]] }
+  },
+  {
+    nome: 'Saúde', numero: 87, sufixo: '%', unidade: 'das mudas vingaram',
+    texto: 'Mudas vivas e saudáveis, mês a mês.',
+    grafico: { tipo: 'linha', itens: [['fev', 91], ['mar', 89], ['abr', 86], ['mai', 84], ['jun', 88], ['jul', 85], ['ago', 87], ['set', 86], ['out', 88], ['nov', 89]] }
+  },
+  {
+    nome: 'Avaliações', numero: 4.6, casas: 1, unidade: 'nota média dos voluntários',
+    texto: 'O que os voluntários acharam dos mutirões (nota de 1 a 5).',
+    grafico: { tipo: 'barras', itens: [['nota 1', 12], ['nota 2', 28], ['nota 3', 96], ['nota 4', 402], ['nota 5', 688]] }
+  },
+  {
+    nome: 'Voluntários', numero: 118, unidade: 'voluntários ativos',
+    texto: 'Em quantos mutirões cada voluntário participou no ano.',
+    grafico: { tipo: 'barras', itens: [['1 mutirão', 46], ['2', 38], ['3', 21], ['4 ou mais', 13]] }
+  }
+];
+
+// ===================== arvore.js =====================
+
+/* =====================================================================
+   O IPÊ, gerado por código.
+   Camada 1: raízes + tronco. (Camada 2 acrescenta os galhos aqui.)
+
+   Cada vértice guarda:
+     aDist  → "quando" aquele ponto nasce (0 a 1). A rolagem move uCrescer
+              de 0 a 1 e só aparece o que já nasceu.
+     aEixo  → o centro do tubo naquele ponto. Perto da frente de crescimento
+              o anel afina até o eixo, formando a ponta que cresce.
+     aGalho → a qual galho pertence (0 = tronco/raízes, 1–5 = galhos).
+     aCasca → coordenada da casca (volta, comprimento), para os sulcos.
+   ===================================================================== */
+
+// Gerador aleatório com semente fixa: a árvore sai sempre igual.
+function aleatorioFixo(seed) {
+  return function () {
+    seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
+
+// Monta um tubo (tronco, raiz ou galho) ao longo de uma curva, com raio variável.
+function montarTubo(curva, raioEm, o) {
+  const segs = o.segs ?? 80, lados = o.lados ?? 18;
+  const rugas = o.rugas ?? 0.05, fase = o.fase ?? 0, comp = o.comprimento ?? 1;
+  const quadros = curva.computeFrenetFrames(segs, false);
+  const pos = [], nor = [], casca = [], dist = [], galho = [], eixo = [], idx = [];
+  const p = new THREE.Vector3(), n = new THREE.Vector3();
+
+  for (let i = 0; i <= segs; i++) {
+    const t = i / segs;
+    curva.getPointAt(t, p);
+    const N = quadros.normals[i], B = quadros.binormals[i];
+    const r = raioEm(t);
+    const d = o.distIni + (o.distFim - o.distIni) * t;
+    for (let j = 0; j <= lados; j++) {
+      const a = (j / lados) * Math.PI * 2;
+      const c = Math.cos(a), s = Math.sin(a);
+      n.set(c * N.x + s * B.x, c * N.y + s * B.y, c * N.z + s * B.z);
+      // relevo da casca: sulcos que torcem um pouco ao longo do tronco
+      const relevo = 1 + rugas * (Math.sin(a * 7 + t * 11 + fase) * 0.6 + Math.sin(a * 13 - t * 27 + fase) * 0.4);
+      pos.push(p.x + n.x * r * relevo, p.y + n.y * r * relevo, p.z + n.z * r * relevo);
+      nor.push(n.x, n.y, n.z);
+      casca.push(j / lados, t * comp);
+      dist.push(d);
+      galho.push(o.galho ?? 0);
+      eixo.push(p.x, p.y, p.z);
+    }
+  }
+  for (let i = 0; i < segs; i++) {
+    for (let j = 0; j < lados; j++) {
+      const a = i * (lados + 1) + j, b = a + lados + 1;
+      idx.push(a, a + 1, b, a + 1, b + 1, b);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+  g.setAttribute('aCasca', new THREE.Float32BufferAttribute(casca, 2));
+  g.setAttribute('aDist', new THREE.Float32BufferAttribute(dist, 1));
+  g.setAttribute('aGalho', new THREE.Float32BufferAttribute(galho, 1));
+  g.setAttribute('aEixo', new THREE.Float32BufferAttribute(eixo, 3));
+  g.setIndex(idx);
+  return g;
+}
+
+// Material da madeira: o MeshStandardMaterial normal (luz de verdade)
+// + crescimento, sulcos da casca e brilho na ponta que cresce.
+function criarMaterialMadeira(uniformes) {
+  const mat = new THREE.MeshStandardMaterial({ color: '#9a6b47', roughness: 0.82, metalness: 0, side: THREE.DoubleSide });
+  mat.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, uniformes);
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', `#include <common>
+        attribute float aDist; attribute vec3 aEixo; attribute float aGalho; attribute vec2 aCasca;
+        uniform float uCrescer[6];   // 0 = tronco e raízes, 1–5 = galhos principais
+        varying float vDist; varying float vY; varying vec2 vCasca; varying float vGalho;`)
+      .replace('#include <begin_vertex>', `#include <begin_vertex>
+        // Ponta que cresce: perto da frente o anel afina até o eixo.
+        // O que ainda não nasceu fica "dobrado" no eixo (invisível).
+        // (x 1.12: com o crescimento em 1, até a última ponta fica com a grossura certa)
+        float jaNasceu = uCrescer[int(aGalho + 0.5)] * 1.12 - aDist;
+        transformed = mix(aEixo, transformed, smoothstep(0.0, 0.09, jaNasceu));
+        vDist = aDist; vCasca = aCasca; vGalho = aGalho;`)
+      .replace('#include <project_vertex>', `#include <project_vertex>
+        vY = (modelMatrix * vec4(transformed, 1.0)).y;`);
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', `#include <common>
+        uniform float uCrescer[6]; uniform float uLuz[6]; uniform float uTempo; uniform vec3 uCorBrilho;
+        varying float vDist; varying float vY; varying vec2 vCasca; varying float vGalho;`)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        int galhoN = int(vGalho + 0.5);
+        float crescBruto = uCrescer[galhoN];
+        float cresc = crescBruto * 1.12;
+        if (vDist > cresc + 0.0005 || vY < -0.01) discard;   // não nasceu ou está debaixo da terra
+        // sulcos verticais da casca, levemente ondulados
+        float sulco = sin(vCasca.x * 6.2832 * 9.0 + sin(vCasca.y * 5.0) * 1.2);
+        diffuseColor.rgb *= 0.72 + 0.28 * smoothstep(-0.3, 0.8, sulco);
+        // a base escurece um pouco (terra)
+        diffuseColor.rgb *= mix(0.72, 1.0, smoothstep(0.0, 0.6, vY));`)
+      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+        // brilho laranja na ponta que está crescendo (some quando termina de crescer)
+        float pertoDaPonta = 1.0 - smoothstep(0.0, 0.06, cresc - vDist);
+        totalEmissiveRadiance += uCorBrilho * pertoDaPonta * 1.8 * (1.0 - step(0.999, crescBruto));
+        // galho aceso: pulsos de luz correndo da base para as pontas ("os dados circulando")
+        float onda = 0.5 + 0.5 * sin(vDist * 26.0 - uTempo * 3.2);
+        totalEmissiveRadiance += uCorBrilho * uLuz[galhoN] * (0.06 + 0.5 * pow(onda, 6.0));`);
+  };
+  return mat;
+}
+
+// ---------- Camada 1: raízes + tronco ----------
+function criarArvore() {
+  const rnd = aleatorioFixo(2026);   // semente fixa: a árvore sai sempre igual
+  const partes = [];
+
+  // Tronco: grosso e curto, base alargada, leve inclinação.
+  // Termina arredondado na altura onde os galhos vão nascer (camada 2).
+  const curvaTronco = new THREE.CatmullRomCurve3([
+    v3(0, -0.3, 0), v3(0.03, 0.9, 0.02), v3(-0.06, 1.9, 0.05),
+    v3(0.04, 2.9, -0.03), v3(0.0, 3.6, 0.04)
+  ]);
+  partes.push(montarTubo(curvaTronco, (t) => {
+    const raio = 0.5 * (1 - 0.32 * t) + 0.42 * Math.exp(-t * 7);    // base alargada, tronco firme
+    const fecha = Math.sqrt(Math.max(0, 1 - Math.pow(Math.max(0, (t - 0.94) / 0.06), 2))); // topo arredondado
+    return raio * fecha + 0.002;
+  }, { segs: 140, lados: 32, distIni: 0.06, distFim: 1, galho: 0, rugas: 0.06, fase: 0, comprimento: 3.9 }));
+
+  // Raízes: saem da base e entram na terra (o que fica abaixo do chão é cortado).
+  const qtdRaizes = 7;
+  for (let k = 0; k < qtdRaizes; k++) {
+    const ang = (k / qtdRaizes) * Math.PI * 2 + (rnd() - 0.5) * 0.5;
+    const L = 1.3 + rnd() * 0.9;
+    const dx = Math.cos(ang), dz = Math.sin(ang);
+    const desvio = (rnd() - 0.5) * 0.4;
+    const curva = new THREE.CatmullRomCurve3([
+      v3(dx * 0.15, 0.4, dz * 0.15),
+      v3(dx * 0.55, 0.12, dz * 0.55),
+      v3(dx * L * 0.6 + dz * desvio, 0.03, dz * L * 0.6 - dx * desvio),
+      v3(dx * L, -0.2, dz * L)
+    ]);
+    partes.push(montarTubo(curva, (t) => 0.24 * Math.pow(1 - t, 1.3) + 0.004,
+      { segs: 40, lados: 12, distIni: 0.0, distFim: 0.28, galho: 0, rugas: 0.08, fase: k, comprimento: L }));
+  }
+
+  // ---------- Camada 2: os cinco galhos principais ----------
+  // Ângulos crescentes: a câmera dá a volta na árvore, galho a galho.
+  // O 5º sai do alto e sobe mais: é o "líder" da copa.
+  const DEF_GALHOS = [
+    { ang: 0.35, altura: 2.35, comp: 3.2, subida: 0.85 },   // 1 · Mudas
+    { ang: 1.62, altura: 2.75, comp: 3.0, subida: 1.05 },   // 2 · Áreas
+    { ang: 2.88, altura: 3.05, comp: 3.1, subida: 0.95 },   // 3 · Saúde
+    { ang: 4.15, altura: 3.3, comp: 2.9, subida: 1.2 },     // 4 · Avaliações
+    { ang: 5.4, altura: 3.5, comp: 2.5, subida: 1.9 }       // 5 · Voluntários
+  ];
+  const sobe = v3(0, 1, 0);
+  const galhos = DEF_GALHOS.map((d, i) => {
+    const base = curvaTronco.getPointAt(THREE.MathUtils.clamp((d.altura + 0.3) / 3.95, 0, 0.97));
+    const dir = v3(Math.cos(d.ang), 0, Math.sin(d.ang));
+    const tremido = () => v3(rnd() - 0.5, (rnd() - 0.5) * 0.6, rnd() - 0.5).multiplyScalar(0.35);
+    const curva = new THREE.CatmullRomCurve3([
+      base.clone(),
+      base.clone().addScaledVector(dir, d.comp * 0.18).addScaledVector(sobe, d.subida * 0.3),
+      base.clone().addScaledVector(dir, d.comp * 0.45).addScaledVector(sobe, d.subida * 0.6).add(tremido()),
+      base.clone().addScaledVector(dir, d.comp * 0.75).addScaledVector(sobe, d.subida * 0.85).add(tremido()),
+      base.clone().addScaledVector(dir, d.comp).addScaledVector(sobe, d.subida).add(tremido())
+    ]);
+    const raio = (t) => 0.27 * Math.pow(1 - t, 0.85) + 0.014;
+    partes.push(montarTubo(curva, raio,
+      { segs: 70, lados: 16, distIni: 0, distFim: 0.55, galho: i + 1, rugas: 0.07, fase: i * 3, comprimento: d.comp }));
+    const pontas = [];   // pontas dos ramos mais finos: é de lá que as folhas saem
+    ramificar(curva, raio, 0, 0, 0.55, i + 1, d.comp, rnd, partes, pontas);
+    return {
+      numero: i + 1,
+      curva,
+      dir,
+      pontas,
+      meio: curva.getPointAt(0.55),   // a câmera olha para cá
+      ponta: curva.getPointAt(0.9)    // o rótulo com o nome fica aqui
+    };
+  });
+
+  const geometria = mergeGeometries(partes);
+  partes.forEach((p) => p.dispose());
+  const uniformes = {
+    uCrescer: { value: [0, 0, 0, 0, 0, 0] },   // 0 = tronco e raízes, 1–5 = galhos
+    uLuz: { value: [0, 0, 0, 0, 0, 0] },
+    uTempo: { value: 0 },
+    uCorBrilho: { value: new THREE.Color('#E0A40B') }
+  };
+  const malha = new THREE.Mesh(geometria, criarMaterialMadeira(uniformes));
+  malha.frustumCulled = false;   // a geometria "dobrada" engana o recorte automático
+  return { malha, uniformes, galhos };
+}
+
+// Sub-galhos: cada galho solta filhos, que soltam netos… (3 níveis: 4 → 3 → 2 por galho).
+// Os filhos nascem DEPOIS do ponto de onde saem (aDist continua a do pai).
+const FILHOS_POR_NIVEL = [4, 3, 2];
+const DETALHE_POR_NIVEL = [[36, 10], [20, 7], [12, 5]];
+function ramificar(curvaPai, raioPai, nivel, distIniPai, spanPai, galho, compPai, rnd, partes, pontas) {
+  if (nivel >= FILHOS_POR_NIVEL.length) return;
+  const qtd = FILHOS_POR_NIVEL[nivel];
+  const [segs, lados] = DETALHE_POR_NIVEL[nivel];
+  for (let c = 0; c < qtd; c++) {
+    const t0 = 0.3 + ((c + 0.2 + rnd() * 0.6) / qtd) * 0.62;   // espalhados ao longo do pai
+    const S = curvaPai.getPointAt(t0);
+    const T = curvaPai.getTangentAt(t0);
+    // direção: gira em volta do pai (ângulo de ouro) e abre 30°–57° para fora
+    const ref = Math.abs(T.y) < 0.9 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(1, 0, 0);
+    const P1 = new THREE.Vector3().crossVectors(T, ref).normalize();
+    const P2 = new THREE.Vector3().crossVectors(T, P1).normalize();
+    const giro = c * 2.4 + rnd() * 0.8;
+    const P = P1.multiplyScalar(Math.cos(giro)).addScaledVector(P2, Math.sin(giro));
+    const abre = 0.55 + rnd() * 0.45;
+    const dir = T.clone().multiplyScalar(Math.cos(abre)).addScaledVector(P, Math.sin(abre));
+    dir.y = Math.max(dir.y + 0.18, -0.25);   // copa larga: espalha para os lados, sobe de leve
+    dir.normalize();
+    const L = compPai * (0.42 + rnd() * 0.2) * (1 - t0 * 0.35);
+    const torto = () => v3(rnd() - 0.5, rnd() - 0.5, rnd() - 0.5).multiplyScalar(L * 0.22);
+    const curva = new THREE.CatmullRomCurve3([
+      S.clone(),
+      S.clone().addScaledVector(dir, L * 0.35).add(torto()),
+      S.clone().addScaledVector(dir, L * 0.7).add(torto()).add(v3(0, L * 0.06, 0)),
+      S.clone().addScaledVector(dir, L).add(torto())
+    ]);
+    const r0 = raioPai(t0) * 0.74;
+    const raio = (t) => r0 * Math.pow(1 - t, 0.9) + 0.006;
+    const dIni = distIniPai + spanPai * t0;
+    const dFim = Math.min(1, dIni + spanPai * 0.55);
+    partes.push(montarTubo(curva, raio,
+      { segs, lados, distIni: dIni, distFim: dFim, galho, rugas: 0.05, fase: c + nivel * 5, comprimento: L }));
+    if (nivel === FILHOS_POR_NIVEL.length - 1) pontas.push(curva.getPointAt(1));
+    ramificar(curva, raio, nivel + 1, dIni, dFim - dIni, galho, L, rnd, partes, pontas);
+  }
+}
+
+// ---------- A semente que brilha (semente de ipê: miolo escuro com uma asa fina) ----------
+function criarSemente() {
+  const grupo = new THREE.Group();
+  const corpo = new THREE.Mesh(
+    new THREE.SphereGeometry(1, 40, 28),
+    new THREE.MeshStandardMaterial({ color: '#8a5a2b', roughness: 0.4, metalness: 0.05, emissive: '#E0A40B', emissiveIntensity: 0.45 })
+  );
+  corpo.scale.set(0.16, 0.09, 0.06);
+  corpo.position.y = 0.22;
+
+  // A asa: um disco largo, fino e meio transparente em volta do miolo (é o que faz a semente voar).
+  const asa = new THREE.Mesh(
+    new THREE.CircleGeometry(1, 48),
+    new THREE.MeshStandardMaterial({ color: '#f3dca0', roughness: 0.7, transparent: true, opacity: 0.85, side: THREE.DoubleSide,
+                                     emissive: '#E0A40B', emissiveIntensity: 0.25 })
+  );
+  asa.scale.set(0.42, 0.17, 1);
+  asa.position.y = 0.22;
+
+  const luz = new THREE.PointLight('#E0A40B', 2, 3.5, 2);
+  luz.position.set(0, 0.35, 0.35);
+  grupo.add(asa, corpo, luz);
+  return { grupo, corpo, luz };
+}
+
+// ---------- Sombra suave no chão (ancora a árvore) ----------
+function criarSombra() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 256;
+  const ctx = c.getContext('2d');
+  const grad = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
+  grad.addColorStop(0, 'rgba(90,70,40,0.32)');
+  grad.addColorStop(0.5, 'rgba(110,120,60,0.14)');
+  grad.addColorStop(1, 'rgba(110,120,60,0)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 256, 256);
+  const malha = new THREE.Mesh(
+    new THREE.PlaneGeometry(7, 7),
+    new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false })
+  );
+  malha.rotation.x = -Math.PI / 2;
+  malha.position.y = 0.002;
+  return malha;
+}
+
+// ===================== camera.js =====================
+
+/* =====================================================================
+   Câmera: uma lista de "pontos de câmera" (onde está e para onde olha).
+   A rolagem move ESTADO.progCamera e a câmera desliza numa curva suave
+   que passa por todos os pontos, sem pular.
+     0 semente · 1 início do tronco · 2 tronco inteiro
+     3–7 um ponto por galho (calculado a partir da árvore)
+     8 visão geral da copa
+   Há DUAS listas: computador e celular (no celular o painel fica embaixo,
+   então o galho precisa ficar na metade de cima da tela).
+   ===================================================================== */
+const PONTOS_INICIAIS = [
+  { pos: [0, 0.5, 2.4], alvo: [0, 0.24, 0] },    // 0 · a semente, bem de perto
+  { pos: [2.4, 1.4, 6.6], alvo: [0, 1.2, 0] },   // 1 · o tronco começa a subir
+  { pos: [0.8, 2.3, 10.5], alvo: [0, 2.1, 0] }   // 2 · o tronco inteiro
+];
+const PONTO_VISAO_GERAL = { pos: [1.0, 3.9, 15.5], alvo: [0, 3.1, 0] };
+
+const V = (a) => new THREE.Vector3(...a);
+// afasta a câmera do alvo (para telas estreitas)
+function afastar(p, fator) {
+  const alvo = V(p.alvo);
+  return { pos: V(p.pos).sub(alvo).multiplyScalar(fator).add(alvo).toArray(), alvo: p.alvo };
+}
+function montarCurvas(pontos) {
+  return {
+    qtd: pontos.length,
+    pos: new THREE.CatmullRomCurve3(pontos.map((p) => V(p.pos)), false, 'centripetal'),
+    alvo: new THREE.CatmullRomCurve3(pontos.map((p) => V(p.alvo)), false, 'centripetal')
+  };
+}
+let curvasPC = montarCurvas(PONTOS_INICIAIS);
+let curvasCel = montarCurvas(PONTOS_INICIAIS.map((p) => afastar(p, 1.75)));
+
+// Um ponto para cada galho: a câmera fica de lado para o galho
+// (girada ~55° em relação à direção dele), olhando para o meio do galho.
+function definirPontosDosGalhos(galhos) {
+  const pc = [...PONTOS_INICIAIS];
+  const cel = PONTOS_INICIAIS.map((p) => afastar(p, 1.75));
+  for (const g of galhos) {
+    const m = g.meio;
+    const ang = Math.atan2(g.dir.z, g.dir.x) + 0.95;
+    const raio = Math.hypot(m.x, m.z) + 5.8;
+    const pos = new THREE.Vector3(Math.cos(ang) * raio, m.y + 1.0, Math.sin(ang) * raio);
+    const alvo = new THREE.Vector3(m.x * 0.85, m.y + 0.2, m.z * 0.85);
+    // computador: olhar 1,6 para a DIREITA do galho → galho à esquerda, painel à direita
+    const direita = new THREE.Vector3().subVectors(alvo, pos).cross(new THREE.Vector3(0, 1, 0)).setY(0).normalize();
+    pc.push({ pos: pos.toArray(), alvo: alvo.clone().addScaledVector(direita, 1.6).toArray() });
+    // celular: olhar mais para BAIXO → galho na metade de cima, painel embaixo
+    const alvoCel = alvo.clone().add(new THREE.Vector3(0, -1.5, 0));
+    cel.push(afastar({ pos: pos.clone().add(new THREE.Vector3(0, -1.5, 0)).toArray(), alvo: alvoCel.toArray() }, 1.75));
+  }
+  pc.push(PONTO_VISAO_GERAL);
+  cel.push(afastar(PONTO_VISAO_GERAL, 1.55));
+  curvasPC = montarCurvas(pc);
+  curvasCel = montarCurvas(cel);
+}
+
+const _pos = new THREE.Vector3(), _alvo = new THREE.Vector3();
+let mx = 0, my = 0;
+
+function criarCamera() {
+  return new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.05, 100);
+}
+
+function posicionarCamera(cam) {
+  const c = ESTADO.celular ? curvasCel : curvasPC;
+  const t = THREE.MathUtils.clamp(ESTADO.progCamera / (c.qtd - 1), 0, 1);
+  c.pos.getPoint(t, _pos);
+  c.alvo.getPoint(t, _alvo);
+  // mouse: leve movimento extra, suavizado
+  mx += (ESTADO.mouseX - mx) * 0.04;
+  my += (ESTADO.mouseY - my) * 0.04;
+  const dist = _pos.distanceTo(_alvo);
+  _pos.x += mx * dist * 0.06;
+  _pos.y += my * dist * 0.035;
+  cam.position.copy(_pos);
+  cam.lookAt(_alvo);
+}
+
+// ===================== efeitos.js =====================
+
+/* =====================================================================
+   Efeitos: partículas de luz e preloader.
+   (Camada 4 acrescenta folhas, brilho/bloom e cursor.)
+   ===================================================================== */
+
+// Pontinhos de luz subindo devagar em volta da árvore.
+function criarParticulas(qtd = 260) {
+  const rnd = Math.random;
+  const pos = new Float32Array(qtd * 3), vel = new Float32Array(qtd), fase = new Float32Array(qtd), tam = new Float32Array(qtd);
+  for (let i = 0; i < qtd; i++) {
+    const ang = rnd() * Math.PI * 2, raio = 0.4 + Math.pow(rnd(), 0.7) * 3.2;
+    pos[i * 3] = Math.cos(ang) * raio;
+    pos[i * 3 + 1] = rnd() * 5.5;
+    pos[i * 3 + 2] = Math.sin(ang) * raio;
+    vel[i] = 0.08 + rnd() * 0.22;
+    fase[i] = rnd() * 6.2832;
+    tam[i] = 0.5 + rnd() * 1.2;
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('aVel', new THREE.BufferAttribute(vel, 1));
+  g.setAttribute('aFase', new THREE.BufferAttribute(fase, 1));
+  g.setAttribute('aTam', new THREE.BufferAttribute(tam, 1));
+
+  const uniformes = { uTempo: { value: 0 }, uOpacidade: { value: 0 }, uPixel: { value: 1 } };
+  const mat = new THREE.ShaderMaterial({
+    uniforms: uniformes,
+    // fundo claro: mistura normal (a "aditiva" some no claro)
+    transparent: true, depthWrite: false, blending: THREE.NormalBlending,
+    vertexShader: `
+      attribute float aVel; attribute float aFase; attribute float aTam;
+      uniform float uTempo; uniform float uPixel;
+      varying float vAlfa; varying float vFase;
+      void main(){
+        vec3 p = position;
+        p.y = mod(position.y + uTempo * aVel, 5.5);
+        p.x += sin(uTempo * 0.5 + aFase) * 0.18;
+        p.z += cos(uTempo * 0.4 + aFase) * 0.18;
+        vec4 mv = modelViewMatrix * vec4(p, 1.0);
+        gl_Position = projectionMatrix * mv;
+        gl_PointSize = aTam * uPixel * 26.0 / -mv.z;
+        vAlfa = smoothstep(0.0, 0.8, p.y) * (1.0 - smoothstep(4.0, 5.5, p.y));
+        vFase = aFase;
+      }`,
+    fragmentShader: `
+      uniform float uOpacidade; varying float vAlfa; varying float vFase;
+      void main(){
+        float d = length(gl_PointCoord - 0.5);
+        float a = smoothstep(0.5, 0.0, d);
+        // pólen dourado e alguns pontos verdes (cor da marca)
+        vec3 cor = mix(vec3(1.0, 0.72, 0.25), vec3(0.18, 0.45, 0.28), step(4.6, vFase));
+        gl_FragColor = vec4(cor, a * vAlfa * uOpacidade * 0.85);
+      }`
+  });
+  const pontos = new THREE.Points(g, mat);
+  pontos.frustumCulled = false;
+  return { pontos, uniformes };
+}
+
+// Cursor personalizado: anel verde que segue o mouse com atraso e cresce sobre links.
+// Só em computador com mouse e para quem não pediu "reduzir movimento".
+function iniciarCursor(reduzMovimento) {
+  if (reduzMovimento || !matchMedia('(pointer: fine)').matches) return;
+  const c = document.createElement('div');
+  c.className = 'cursor';
+  c.innerHTML = '<i></i>';
+  document.body.appendChild(c);
+  document.body.classList.add('com-cursor');
+  let x = -100, y = -100, cx = x, cy = y;
+  addEventListener('mousemove', (e) => { x = e.clientX; y = e.clientY; });
+  document.addEventListener('mouseover', (e) => c.classList.toggle('sobre-link', !!e.target.closest('a, button')));
+  document.addEventListener('mouseleave', () => { x = y = -100; });
+  gsap.ticker.add(() => {
+    cx += (x - cx) * 0.2; cy += (y - cy) * 0.2;
+    c.style.transform = `translate(${cx.toFixed(1)}px, ${cy.toFixed(1)}px)`;
+  });
+}
+
+// Botão magnético: é "puxado" pelo mouse quando ele chega perto e volta com elástico.
+function iniciarBotaoMagnetico(botao, aoClicar) {
+  if (!botao) return;
+  botao.addEventListener('click', aoClicar);
+  if (!matchMedia('(pointer: fine)').matches) return;
+  botao.addEventListener('mousemove', (e) => {
+    const r = botao.getBoundingClientRect();
+    gsap.to(botao, { x: (e.clientX - r.left - r.width / 2) * 0.35, y: (e.clientY - r.top - r.height / 2) * 0.35, duration: 0.4, ease: 'power3.out' });
+  });
+  botao.addEventListener('mouseleave', () => gsap.to(botao, { x: 0, y: 0, duration: 0.9, ease: 'elastic.out(1, 0.4)' }));
+}
+
+// Preloader: contador 0 → 100 e cortina roxa que sobe.
+// "pronto" = promessa de que as fontes carregaram; "aoAbrir" roda quando a cortina sobe.
+function iniciarPreloader(pronto, aoAbrir) {
+  const el = document.getElementById('preloader');
+  if (!el) { aoAbrir(); return; }
+  const num = el.querySelector('.pl-num');
+  const cont = { v: 0 };
+  const mostrar = () => { num.textContent = Math.round(cont.v); };
+  gsap.to(cont, { v: 86, duration: 1.4, ease: 'power2.out', onUpdate: mostrar });
+  const minimo = new Promise((r) => setTimeout(r, 1400));
+  const limite = new Promise((r) => setTimeout(r, 4000));   // fontes lentas não travam a abertura
+  Promise.all([Promise.race([pronto, limite]), minimo]).then(() => {
+    gsap.timeline()
+      .to(cont, { v: 100, duration: 0.45, ease: 'power1.out', onUpdate: mostrar, overwrite: true })
+      .to(el, { yPercent: -100, duration: 1.1, ease: 'expo.inOut' }, '+=0.1')
+      .add(aoAbrir, '-=0.6')
+      .add(() => el.remove());
+  });
+}
+
+// ===================== paineis.js =====================
+
+/* =====================================================================
+   PAINÉIS DE DADOS (Camada 3)
+   Um painel por galho: número grande, texto curto e um gráfico em SVG.
+   Tudo é função de ESTADO.galhos[k].painel (0 → 1), então rolar para
+   trás desfaz a animação sozinho.
+     0,00–0,35  o painel aparece
+     0,30–0,90  o número conta
+     0,28–0,75  as folhas voam até o gráfico (js/folhas.js)
+     0,62–1,00  o gráfico cresce no lugar onde as folhas pousaram
+   Cada gráfico informa "âncoras": os pontos onde as folhas devem pousar.
+   ===================================================================== */
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const LARG = 360, ALT = 170, BASE = ALT - 26;
+const CORES_GRAFICO = ['#1F5135', '#E0A40B', '#C8553D'];
+const listaPaineis = [];
+
+const limitar = (v) => Math.min(1, Math.max(0, v));
+const suave = (v) => v * v * (3 - 2 * v);
+
+function novoSvg(tag, attrs, pai) {
+  const el = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  pai.appendChild(el);
+  return el;
+}
+
+function formatarNumero(d, v) {
+  const casas = d.casas || 0;
+  return v.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas }) + (d.sufixo || '');
+}
+
+// ---------- Barras: as folhas pousam ao longo de cada barra ----------
+function graficoBarras(svg, itens) {
+  const n = itens.length, max = Math.max(...itens.map((i) => i[1]));
+  const passo = LARG / n, larg = Math.min(46, passo * 0.62);
+  const barras = [], ancoras = [];
+  itens.forEach(([rotulo, valor], i) => {
+    const cx = passo * (i + 0.5), h = (valor / max) * (BASE - 22);
+    const cor = valor === max ? CORES_GRAFICO[2] : CORES_GRAFICO[i % 2];
+    const rect = novoSvg('rect', { x: cx - larg / 2, y: BASE, width: larg, height: 0, rx: 5, fill: cor }, svg);
+    const txtValor = novoSvg('text', { x: cx, y: BASE - h - 6, 'text-anchor': 'middle', class: 'valor', opacity: 0 }, svg);
+    txtValor.textContent = valor.toLocaleString('pt-BR');
+    const txtRotulo = novoSvg('text', { x: cx, y: ALT - 8, 'text-anchor': 'middle' }, svg);
+    txtRotulo.textContent = rotulo;
+    barras.push({ rect, txtValor, h });
+    for (let j = 1; j <= 3; j++) ancoras.push({ x: cx, y: BASE - (h * j) / 3 });
+  });
+  novoSvg('line', { x1: 0, x2: LARG, y1: BASE + 0.5, y2: BASE + 0.5, class: 'eixo' }, svg);
+  return {
+    ancoras,
+    atualizar(g) {
+      barras.forEach((b, i) => {
+        const p = suave(limitar((g - i * 0.05) / 0.6));
+        b.rect.setAttribute('height', (b.h * p).toFixed(1));
+        b.rect.setAttribute('y', (BASE - b.h * p).toFixed(1));
+        b.txtValor.setAttribute('opacity', limitar((p - 0.8) / 0.2).toFixed(2));
+      });
+    }
+  };
+}
+
+// ---------- Rosca: as folhas pousam ao longo do anel ----------
+function graficoRosca(svg, itens) {
+  const total = itens.reduce((s, i) => s + i[1], 0);
+  const cx = 95, cy = ALT / 2 - 4, r = 62, C = 2 * Math.PI * r;
+  novoSvg('circle', { cx, cy, r, fill: 'none', class: 'trilho', 'stroke-width': 22 }, svg);
+  const fatias = [], ancoras = [];
+  let inicio = 0;
+  itens.forEach(([rotulo, valor], i) => {
+    const f = valor / total;
+    const arco = novoSvg('circle', {
+      cx, cy, r, fill: 'none', stroke: i === 0 ? CORES_GRAFICO[0] : CORES_GRAFICO[2], 'stroke-width': 22,
+      'stroke-dasharray': `0 ${C}`, 'stroke-dashoffset': (-inicio * C).toFixed(1), transform: `rotate(-90 ${cx} ${cy})`
+    }, svg);
+    fatias.push({ arco, f });
+    for (let j = 0; j < 7; j++) {
+      const a = -Math.PI / 2 + (inicio + f * (j + 0.5) / 7) * Math.PI * 2;
+      ancoras.push({ x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r });
+    }
+    const ty = 58 + i * 50;
+    novoSvg('rect', { x: 196, y: ty - 10, width: 12, height: 12, rx: 3, fill: i === 0 ? CORES_GRAFICO[0] : CORES_GRAFICO[2] }, svg);
+    const t1 = novoSvg('text', { x: 216, y: ty, class: 'valor' }, svg);
+    t1.textContent = rotulo;
+    const t2 = novoSvg('text', { x: 216, y: ty + 17 }, svg);
+    t2.textContent = `${valor} áreas · ${Math.round(f * 100)}%`;
+    inicio += f;
+  });
+  return {
+    ancoras,
+    atualizar(g) {
+      const p = suave(limitar(g / 0.85));
+      fatias.forEach((s) => s.arco.setAttribute('stroke-dasharray', `${(s.f * C * p).toFixed(1)} ${C}`));
+    }
+  };
+}
+
+// ---------- Linha: as folhas pousam em cada mês ----------
+function graficoLinha(svg, itens) {
+  const vals = itens.map((i) => i[1]);
+  const min = Math.min(...vals) - 3, max = Math.max(...vals) + 2;
+  const x = (i) => 16 + (i * (LARG - 32)) / (itens.length - 1);
+  const y = (v) => BASE - 8 - ((v - min) / (max - min)) * (BASE - 30);
+  const pts = itens.map(([, v], i) => ({ x: x(i), y: y(v) }));
+  const d = pts.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+  const area = novoSvg('path', { d: `${d} L${pts.at(-1).x},${BASE} L${pts[0].x},${BASE} Z`, class: 'area', opacity: 0 }, svg);
+  const linha = novoSvg('path', { d, fill: 'none', stroke: CORES_GRAFICO[1], 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg);
+  const comp = linha.getTotalLength ? linha.getTotalLength() || 600 : 600;
+  linha.setAttribute('stroke-dasharray', comp);
+  linha.setAttribute('stroke-dashoffset', comp);
+  const bolinhas = pts.map((p, i) => {
+    const c = novoSvg('circle', { cx: p.x, cy: p.y, r: 4, fill: i === pts.length - 1 ? CORES_GRAFICO[2] : CORES_GRAFICO[0], opacity: 0 }, svg);
+    const t = novoSvg('text', { x: p.x, y: ALT - 8, 'text-anchor': 'middle' }, svg);
+    t.textContent = itens[i][0];
+    return c;
+  });
+  const ultimo = novoSvg('text', { x: pts.at(-1).x, y: pts.at(-1).y - 10, 'text-anchor': 'end', class: 'valor', opacity: 0 }, svg);
+  ultimo.textContent = vals.at(-1) + '%';
+  return {
+    ancoras: pts,
+    atualizar(g) {
+      const p = suave(limitar(g / 0.9));
+      linha.setAttribute('stroke-dashoffset', (comp * (1 - p)).toFixed(1));
+      area.setAttribute('opacity', (p * 0.9).toFixed(2));
+      bolinhas.forEach((c, i) => c.setAttribute('opacity', limitar((p - i / (pts.length - 1)) * 6 + 0.001).toFixed(2)));
+      ultimo.setAttribute('opacity', limitar((p - 0.9) / 0.1).toFixed(2));
+    }
+  };
+}
+
+const DESENHAR = { barras: graficoBarras, rosca: graficoRosca, linha: graficoLinha };
+
+function criarPaineis() {
+  const raiz = document.getElementById('paineis');
+  DADOS.forEach((d, k) => {
+    const el = document.createElement('section');
+    el.className = 'painel';
+    el.innerHTML = `
+      <span class="kicker">Galho ${String(k + 1).padStart(2, '0')} · ${d.nome}</span>
+      <div class="p-numero"><b>0</b><span>${d.unidade}</span></div>
+      <p class="p-texto">${d.texto}</p>
+      <svg class="p-grafico" viewBox="0 0 ${LARG} ${ALT}"></svg>
+      <div class="p-selo">Dados de exemplo · não oficiais</div>`;
+    raiz.appendChild(el);
+    const svg = el.querySelector('svg');
+    novoSvg('defs', {}, svg).innerHTML =
+      '<linearGradient id="grad-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E0A40B" stop-opacity=".28"/><stop offset="1" stop-color="#E0A40B" stop-opacity="0"/></linearGradient>';
+    const grafico = DESENHAR[d.grafico.tipo](svg, d.grafico.itens);
+    listaPaineis.push({ el, svg, d, grafico, numEl: el.querySelector('.p-numero b'), visivel: false });
+  });
+}
+
+// Chamado a cada quadro.
+function atualizarPaineis() {
+  listaPaineis.forEach((p, k) => {
+    const v = ESTADO.galhos[k].painel;
+    if (v <= 0.001) {
+      if (p.visivel) { p.el.style.visibility = 'hidden'; p.el.style.opacity = 0; p.visivel = false; }
+      return;
+    }
+    p.visivel = true;
+    const entrada = suave(limitar(v / 0.35));
+    p.el.style.visibility = 'visible';
+    p.el.style.opacity = entrada.toFixed(3);
+    p.el.style.setProperty('--sobe', `${((1 - entrada) * 28).toFixed(1)}px`);
+    p.numEl.textContent = formatarNumero(p.d, p.d.numero * suave(limitar((v - 0.3) / 0.6)));
+    p.grafico.atualizar(limitar((v - 0.62) / 0.38));
+  });
+}
+
+// Pontos (em pixels da tela) onde as folhas do galho k devem pousar.
+const _pt = { x: 0, y: 0 };
+function ancorasNaTela(k, destino) {
+  const p = listaPaineis[k];
+  const m = p.svg.getScreenCTM();
+  if (!m) return 0;
+  p.grafico.ancoras.forEach((a, i) => {
+    _pt.x = m.a * a.x + m.c * a.y + m.e;
+    _pt.y = m.b * a.x + m.d * a.y + m.f;
+    if (!destino[i]) destino[i] = { x: 0, y: 0 };
+    destino[i].x = _pt.x; destino[i].y = _pt.y;
+  });
+  return p.grafico.ancoras.length;
+}
+
+function qtdAncoras(k) { return listaPaineis[k].grafico.ancoras.length; }
+
+// ===================== folhas.js =====================
+
+/* =====================================================================
+   FOLHAS QUE VIRAM DADOS (Camada 3, ideia da "vista explodida")
+   Cada galho tem 28 folhas verdes nas pontas dos ramos. Quando o painel
+   abre (ESTADO.galhos[k].painel), elas se soltam, voam em espiral,
+   ganham as cores da marca e pousam nos pontos do gráfico; ali encolhem
+   enquanto as barras/linha/rosca crescem. Rolar para trás devolve tudo.
+   ===================================================================== */
+const FOLHAS_POR_GALHO = 28;
+const DIST_DA_CAMERA = 4;   // as folhas pousam num "plano" a esta distância da câmera
+
+const VERDES = ['#f2c12e', '#f5d04a', '#e8b41c', '#f7da6a', '#eec03a'];   // flores amarelas do ipê
+const CORES_MARCA = ['#1F5135', '#E0A40B', '#C8553D'];
+
+// Pétala/folha: comprida, com lóbulos arredondados dos dois lados.
+function geometriaFolha() {
+  const forma = new THREE.Shape();
+  const N = 40, lado = [];
+  for (let i = 0; i <= N; i++) {
+    const t = i / N;
+    const envelope = Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.05)), 0.75);
+    const lobos = 0.62 + 0.38 * Math.abs(Math.sin(t * Math.PI * 4.5));
+    lado.push([0.36 * envelope * lobos, t]);
+  }
+  forma.moveTo(0, 0);
+  lado.forEach(([x, y]) => forma.lineTo(x, y));
+  for (let i = lado.length - 1; i >= 0; i--) forma.lineTo(-lado[i][0], lado[i][1]);
+  forma.lineTo(0, 0);
+  const g = new THREE.ShapeGeometry(forma, 2);
+  g.translate(0, 0.04, 0);
+  return g;
+}
+
+function criarFolhas(galhos) {
+  const rnd = aleatorioFixo(2026);
+  const total = galhos.length * FOLHAS_POR_GALHO;
+  const malha = new THREE.InstancedMesh(
+    geometriaFolha(),
+    new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.55, metalness: 0, side: THREE.DoubleSide, emissive: '#3a2a05', emissiveIntensity: 0.25 }),
+    total
+  );
+  malha.frustumCulled = false;
+  const folhas = [];
+  galhos.forEach((g, k) => {
+    for (let i = 0; i < FOLHAS_POR_GALHO; i++) {
+      const ponta = g.pontas[(i * 7) % g.pontas.length];
+      folhas.push({
+        galho: k, indice: i,
+        origem: ponta.clone().add(new THREE.Vector3(rnd() - 0.5, rnd() - 0.5, rnd() - 0.5).multiplyScalar(0.25)),
+        giro: new THREE.Euler(rnd() * 6.28, rnd() * 6.28, rnd() * 6.28),
+        fase: rnd() * 6.28,
+        tam: 0.13 + rnd() * 0.08,
+        atraso: (i / FOLHAS_POR_GALHO) * 0.22,
+        espalha: new THREE.Vector2(rnd() - 0.5, rnd() - 0.5),
+        verde: new THREE.Color(VERDES[Math.floor(rnd() * VERDES.length)]),
+        marca: new THREE.Color(CORES_MARCA[i % 3])
+      });
+    }
+  });
+  return { malha, folhas, ancoras: [] };
+}
+
+/* =====================================================================
+   FOLHAGEM DA COPA (Camada 4)
+   ~11 folhas verdes em volta de cada ponta de ramo. Tudo calculado UMA vez;
+   o crescimento (junto com o galho) e o vento acontecem no shader, usando
+   os mesmos uniforms da árvore (uCrescer, uTempo). Custo por quadro: quase zero.
+   ===================================================================== */
+const FOLHAS_POR_PONTA = 11;
+function criarFolhagem(galhos, uniformesArvore) {
+  const rnd = aleatorioFixo(1977);
+  const qtd = galhos.reduce((s, g) => s + g.pontas.length * FOLHAS_POR_PONTA, 0);
+  const geo = geometriaFolha();
+  const mat = new THREE.MeshStandardMaterial({ roughness: 0.6, metalness: 0, side: THREE.DoubleSide, emissive: '#3a2a05', emissiveIntensity: 0.18 });
+  mat.onBeforeCompile = (sh) => {
+    sh.uniforms.uCrescer = uniformesArvore.uCrescer;
+    sh.uniforms.uTempo = uniformesArvore.uTempo;
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', `#include <common>
+        attribute float aGalho; attribute float aFase;
+        uniform float uCrescer[6]; uniform float uTempo;`)
+      .replace('#include <begin_vertex>', `#include <begin_vertex>
+        // nasce quando o galho termina de crescer (cada folha num momento um pouco diferente)
+        float inicio = 0.72 + aFase * 0.18;
+        float nasce = smoothstep(inicio, min(inicio + 0.12, 1.0), uCrescer[int(aGalho + 0.5)]);
+        // vento: balança mais na ponta da folha do que no cabinho
+        float vento = sin(uTempo * 1.6 + aFase * 6.2832) * 0.16 * transformed.y;
+        transformed.x += vento; transformed.z += vento * 0.5;
+        transformed *= nasce;`);
+  };
+  const malha = new THREE.InstancedMesh(geo, mat, qtd);
+  malha.frustumCulled = false;
+  const aGalho = new Float32Array(qtd), aFase = new Float32Array(qtd);
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
+  const s = new THREE.Vector3(), p = new THREE.Vector3(), cor = new THREE.Color();
+  let i = 0;
+  galhos.forEach((g, k) => {
+    g.pontas.forEach((ponta) => {
+      for (let j = 0; j < FOLHAS_POR_PONTA; j++) {
+        p.set(rnd() - 0.5, (rnd() - 0.3) * 0.8, rnd() - 0.5).multiplyScalar(0.6).add(ponta);
+        e.set(rnd() * 6.28, rnd() * 6.28, rnd() * 6.28);
+        q.setFromEuler(e);
+        s.setScalar(0.13 + rnd() * 0.11);
+        m.compose(p, q, s);
+        malha.setMatrixAt(i, m);
+        cor.set(VERDES[Math.floor(rnd() * VERDES.length)]).offsetHSL((rnd() - 0.5) * 0.05, 0, (rnd() - 0.5) * 0.1);
+        malha.setColorAt(i, cor);
+        aGalho[i] = k + 1;
+        aFase[i] = rnd();
+        i++;
+      }
+    });
+  });
+  geo.setAttribute('aGalho', new THREE.InstancedBufferAttribute(aGalho, 1));
+  geo.setAttribute('aFase', new THREE.InstancedBufferAttribute(aFase, 1));
+  return malha;
+}
+
+const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _s = new THREE.Vector3();
+const _p = new THREE.Vector3(), _pouso = new THREE.Vector3(), _dir = new THREE.Vector3();
+const _dirDireita = new THREE.Vector3(), _dirCima = new THREE.Vector3(), _cor = new THREE.Color();
+const limitarF = (v) => Math.min(1, Math.max(0, v));
+const suaveF = (v) => v * v * (3 - 2 * v);
+const vaiVolta = (v) => (v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2);
+
+// Chamado a cada quadro (depois de posicionar a câmera e atualizar os painéis).
+function atualizarFolhas(f, camera, t) {
+  _dirDireita.setFromMatrixColumn(camera.matrixWorld, 0);
+  _dirCima.setFromMatrixColumn(camera.matrixWorld, 1);
+  let galhoAtual = -1, qtd = 0;
+
+  f.folhas.forEach((fo, idx) => {
+    const G = ESTADO.galhos[fo.galho];
+    const v = G.painel;
+    const nasce = suaveF(limitarF((G.crescer - 0.82) / 0.18));
+    let escala = fo.tam * nasce;
+    _p.copy(fo.origem);
+    _e.set(fo.giro.x + Math.sin(t * 1.3 + fo.fase) * 0.25, fo.giro.y, fo.giro.z + Math.sin(t * 0.9 + fo.fase) * 0.2);
+    _cor.copy(fo.verde);
+
+    if (v > 0.001) {
+      if (galhoAtual !== fo.galho) { galhoAtual = fo.galho; qtd = ancorasNaTela(fo.galho, f.ancoras); }
+      if (qtd) {
+        const a = f.ancoras[fo.indice % qtd];
+        // ponto da tela → ponto no mundo, a DIST_DA_CAMERA da câmera
+        _pouso.set((a.x / innerWidth) * 2 - 1, -(a.y / innerHeight) * 2 + 1, 0.5).unproject(camera);
+        _dir.copy(_pouso).sub(camera.position).normalize();
+        _pouso.copy(camera.position).addScaledVector(_dir, DIST_DA_CAMERA)
+          .addScaledVector(_dirDireita, fo.espalha.x * 0.07).addScaledVector(_dirCima, fo.espalha.y * 0.07);
+        const voo = vaiVolta(limitarF((v - 0.28 - fo.atraso) / 0.4));
+        _p.lerp(_pouso, voo);
+        // espiral: um arco para o lado/cima que some na chegada
+        const arco = Math.sin(Math.PI * voo) * 0.9;
+        _p.addScaledVector(_dirCima, Math.cos(fo.fase) * arco).addScaledVector(_dirDireita, Math.sin(fo.fase) * arco * 0.6);
+        _e.set(_e.x + voo * 6.3, _e.y + voo * 3.1, _e.z);
+        _cor.lerp(fo.marca, voo);
+        // durante o voo a folha cresce um pouco; ao pousar, encolhe e o gráfico assume
+        const pousou = suaveF(limitarF((v - 0.7 - fo.atraso * 0.4) / 0.18));
+        escala = Math.max(escala, fo.tam) * (1 + Math.sin(Math.PI * voo) * 0.5) * (1 - pousou);
+      }
+    }
+    _q.setFromEuler(_e);
+    _s.setScalar(Math.max(escala, 0.0001));
+    _m.compose(_p, _q, _s);
+    f.malha.setMatrixAt(idx, _m);
+    f.malha.setColorAt(idx, _cor);
+  });
+  f.malha.instanceMatrix.needsUpdate = true;
+  if (f.malha.instanceColor) f.malha.instanceColor.needsUpdate = true;
+}
+
+// ===================== rolagem.js =====================
+
+/* =====================================================================
+   O ROTEIRO DA ROLAGEM.
+   Uma linha do tempo só, presa à rolagem da página inteira.
+   A "duração" de cada parte é medida em vh (altura da tela) e precisa
+   bater com as alturas das seções no CSS:
+     #s-semente   150vh  → rolagem de    0 a  150
+     #s-tronco    300vh  → rolagem de  150 a  450
+     #s-galho-1…5 200vh cada → galho N começa em 450 + (N-1)·200
+     #s-copa      200vh  → 1450 a 1550 (a última tela não rola)
+   ===================================================================== */
+const INICIO_GALHOS = 450, TAM_GALHO = 200;
+const INICIO_COPA = INICIO_GALHOS + 5 * TAM_GALHO;   // 1450
+const FIM_DA_ROLAGEM = INICIO_COPA + 100;            // 1550
+
+function iniciarRolagem() {
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Rolagem suave (Lenis), menos para quem pediu "reduzir movimento".
+  let lenis = null;
+  if (window.Lenis && !ESTADO.reduzMovimento) {
+    lenis = new Lenis({ lerp: 0.09 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((t) => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  // A frase do tronco começa escondida (as letras sobem quando chega a hora).
+  // (150% e não 110%: com menos, os acentos — o Í de RAÍZES — apareciam na borda)
+  gsap.set('#frase-tronco .linha > span, .frase-galho .linha > span, #frase-copa .linha > span', { yPercent: 150 });
+
+  const bg = document.getElementById('bg');
+  const tl = gsap.timeline({
+    defaults: { ease: 'none' },
+    scrollTrigger: { trigger: '#conteudo', start: 'top top', end: 'bottom bottom', scrub: 0.8 }
+  })
+    // --- Seção 1: a semente ---
+    .to('#frase-semente', { opacity: 0, yPercent: -18, duration: 50, ease: 'power1.in' }, 95)
+    .to(ESTADO, { progCamera: 1, duration: 140, ease: 'power1.inOut' }, 60)
+    .to(bg, { backgroundColor: '#ecf4e4', duration: 80 }, 110)   // verde bem claro
+    // --- Seção 2: o tronco cresce ---
+    .to(ESTADO, { semente: 0, duration: 70 }, 140)
+    .to(ESTADO, { crescer: 1, duration: 280 }, 150)
+    .to('#frase-tronco .linha > span', { yPercent: 0, duration: 45, stagger: 15, ease: 'power2.out' }, 170)
+    .to(ESTADO, { progCamera: 2, duration: 230, ease: 'power1.inOut' }, 200)
+    .to('#frase-tronco .linha > span', { yPercent: -150, duration: 40, stagger: 8, ease: 'power2.in' }, 420);
+
+  // --- Seções 3–7: um galho por vez ---
+  // cresce → a câmera chega → acende → nome aparece → PAINEL abre (folhas viram gráfico)
+  // → painel fecha (folhas voltam) → apaga e sai. A câmera fica parada de S+80 a S+160.
+  document.querySelectorAll('.secao-galho').forEach((secao, k) => {
+    const S = INICIO_GALHOS + k * TAM_GALHO;
+    const g = ESTADO.galhos[k];
+    const frase = `#frase-galho-${k + 1}`, letras = `${frase} .linha > span`;
+    tl.to(bg, { backgroundColor: secao.dataset.fundo, duration: 70 }, S - 30)
+      .to(ESTADO, { progCamera: 3 + k, duration: 120, ease: 'power1.inOut' }, S - 40)
+      .to(g, { crescer: 1, duration: 130, ease: 'power1.out' }, S - 10)
+      .to(letras, { yPercent: 0, duration: 45, ease: 'power2.out' }, S + 20)
+      .to(g, { luz: 1, duration: 40 }, S + 70)
+      .to(g, { painel: 1, duration: 50 }, S + 82)
+      .to(frase, { opacity: 0.22, duration: 30 }, S + 85)   // o nome gigante recua para o painel ser lido
+      .to(g, { painel: 0, duration: 25 }, S + 150)
+      .to(g, { luz: 0, duration: 40 }, S + 170)
+      .to(letras, { yPercent: -150, duration: 40, ease: 'power2.in' }, S + 160);
+  });
+
+  // --- Seção 8: a copa, vista de longe, com todos os galhos acesos ---
+  tl.to(bg, { backgroundColor: '#e9f3df', duration: 70 }, INICIO_COPA - 30)
+    .to(ESTADO, { progCamera: 8, duration: 110, ease: 'power1.inOut' }, INICIO_COPA - 30)
+    .to(ESTADO, { visaoGeral: 1, duration: 60 }, INICIO_COPA + 20)
+    .to(ESTADO.galhos, { luz: 0.55, duration: 60 }, INICIO_COPA + 20)
+    .to('#frase-copa .linha > span', { yPercent: 0, duration: 45, stagger: 12, ease: 'power2.out' }, INICIO_COPA + 10)
+    // marca o fim, para a linha do tempo ter exatamente o tamanho da rolagem
+    .set({}, {}, FIM_DA_ROLAGEM);
+
+  // Menu: cada link leva ao momento em que o painel daquele galho está aberto.
+  const vh = () => innerHeight / 100;
+  const links = [...document.querySelectorAll('.menu a')];
+  links.forEach((a, k) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    const y = (INICIO_GALHOS + k * TAM_GALHO + 135) * vh();
+    if (lenis) lenis.scrollTo(y, { duration: 2.2 }); else scrollTo({ top: y, behavior: 'smooth' });
+  }));
+  // destaca no menu o galho que está na tela
+  ScrollTrigger.create({
+    trigger: '#conteudo', start: 'top top', end: 'bottom bottom',
+    onUpdate: (st) => {
+      const pos = st.scroll() / vh();
+      const atual = Math.floor((pos - INICIO_GALHOS + 40) / TAM_GALHO);
+      links.forEach((a, k) => a.classList.toggle('ativo', k === atual && pos < INICIO_COPA - 40));
+    }
+  });
+
+  return lenis;
+}
+
+// Abertura: depois que a cortina do preloader sobe.
+function animarEntrada() {
+  gsap.timeline()
+    .from('#frase-semente .linha > span', { yPercent: 150, duration: 1.4, stagger: 0.12, ease: 'expo.out' })
+    .to(ESTADO, { entrada: 1, duration: 2.2, ease: 'expo.out' }, 0.1)
+    .from('.legenda-inicial, .dica-rolar, nav, .selo', { opacity: 0, y: 16, duration: 1, stagger: 0.08, ease: 'power2.out' }, 0.5);
+}
+
+// ===================== main.js =====================
+
+/* =====================================================================
+   Liga tudo: cria o 3D, a rolagem e o preloader.
+   ===================================================================== */
+
+function iniciar3D() {
+  const canvas = document.getElementById('gl');
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  } catch (erro) {
+    document.body.classList.add('sem-webgl');   // sem 3D: o resto da página continua
+    return;
+  }
+  renderer.setClearColor(0x000000, 0);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+
+  const cena = new THREE.Scene();
+  const camera = criarCamera();
+
+  // Luz de dia: céu claro, chão esverdeado, sol quente na frente e contraluz dourada suave (contorno).
+  cena.add(new THREE.HemisphereLight('#ffffff', '#b8cf9a', 1.7));
+  const sol = new THREE.DirectionalLight('#fff1dc', 2.9);
+  sol.position.set(4, 7, 5);
+  const contraluz = new THREE.DirectionalLight('#ffe2a0', 1.6);
+  contraluz.position.set(-5, 3, -5);
+  cena.add(sol, contraluz);
+
+  const arvore = criarArvore();
+  const semente = criarSemente();
+  const particulas = criarParticulas();
+  const folhas = criarFolhas(arvore.galhos);
+  const folhagem = criarFolhagem(arvore.galhos, arvore.uniformes);
+  cena.add(arvore.malha, semente.grupo, criarSombra(), particulas.pontos, folhagem, folhas.malha);
+  definirPontosDosGalhos(arvore.galhos);
+
+  // Rótulos com o nome de cada galho: seguem a ponta do galho na tela.
+  const rotulos = [...document.querySelectorAll('.rotulo')];
+  const _tela = new THREE.Vector3();
+  let largurasRotulos = [];   // medidas uma vez (medir a cada quadro deixa a página lenta)
+  function moverRotulos() {
+    arvore.galhos.forEach((g, k) => {
+      const el = rotulos[k];
+      // some um pouco enquanto o painel do galho está aberto (o painel já diz o nome)
+      const op = Math.max(ESTADO.galhos[k].luz, ESTADO.visaoGeral) * Math.min(1, ESTADO.galhos[k].crescer * 1.5)
+        * (1 - 0.75 * ESTADO.galhos[k].painel);
+      _tela.copy(g.ponta).project(camera);
+      if (op < 0.01 || _tela.z > 1) { el.style.opacity = 0; return; }
+      // posição na tela, presa dentro das bordas (o rótulo nunca sai da tela)
+      if (!largurasRotulos[k]) largurasRotulos[k] = el.offsetWidth;
+      const largura = largurasRotulos[k] || 120;
+      const x = THREE.MathUtils.clamp((_tela.x * 0.5 + 0.5) * innerWidth, 20, innerWidth - largura - 8);
+      const y = THREE.MathUtils.clamp((-_tela.y * 0.5 + 0.5) * innerHeight, 70, innerHeight - 70);
+      el.style.opacity = op.toFixed(3);
+      el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+    });
+  }
+
+  function redimensionar() {
+    ESTADO.celular = innerWidth < 760;
+    // celular: menos pixels por ponto (a tela já é densa; poupa bateria e mantém a fluidez)
+    renderer.setPixelRatio(Math.min(devicePixelRatio, ESTADO.celular ? 1.5 : 2));
+    renderer.setSize(innerWidth, innerHeight, false);
+    largurasRotulos = [];
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+    particulas.uniformes.uPixel.value = renderer.getPixelRatio() * innerHeight / 900;
+  }
+  addEventListener('resize', redimensionar);
+  redimensionar();
+
+  const relogio = new THREE.Clock();
+  // usado só nos testes: medir quanto tempo um quadro leva
+  window.__medirQuadro = (n = 60) => {
+    const gl = renderer.getContext(), t0 = performance.now();
+    for (let i = 0; i < n; i++) quadro();
+    gl.finish();
+    return +((performance.now() - t0) / n).toFixed(2);
+  };
+  renderer.setAnimationLoop(quadro);
+  function quadro() {
+    const t = relogio.getElapsedTime();
+    // crescimento e luz: posição 0 = tronco e raízes, 1–5 = galhos
+    const cresc = arvore.uniformes.uCrescer.value, luz = arvore.uniformes.uLuz.value;
+    cresc[0] = ESTADO.crescer;
+    ESTADO.galhos.forEach((g, k) => { cresc[k + 1] = g.crescer; luz[k + 1] = g.luz; });
+    arvore.uniformes.uTempo.value = ESTADO.reduzMovimento ? 0 : t;
+
+    // semente: aparece na entrada, pulsa, e encolhe quando o tronco nasce
+    const s = ESTADO.semente * ESTADO.entrada;
+    semente.grupo.visible = s > 0.001;
+    semente.grupo.scale.setScalar(Math.max(s, 0.001));
+    semente.grupo.rotation.y = t * 0.3;
+    const pulso = 0.55 + 0.35 * Math.sin(t * 2.2);
+    semente.corpo.material.emissiveIntensity = pulso * (0.35 + 0.65 * ESTADO.semente);
+    semente.luz.intensity = 2.5 * pulso * s;
+
+    particulas.uniformes.uTempo.value = ESTADO.reduzMovimento ? 0 : t;
+    particulas.uniformes.uOpacidade.value = ESTADO.entrada * 0.9;
+
+    posicionarCamera(camera);
+    camera.updateMatrixWorld();
+    atualizarPaineis();                     // primeiro o painel (as folhas pousam nele)
+    atualizarFolhas(folhas, camera, t);
+    moverRotulos();
+    renderer.render(cena, camera);
+  }
+}
+
+addEventListener('mousemove', (e) => {
+  ESTADO.mouseX = (e.clientX / innerWidth - 0.5) * 2;
+  ESTADO.mouseY = -(e.clientY / innerHeight - 0.5) * 2;
+});
+
+criarPaineis();
+iniciar3D();
+window.__ABRIU = true;     // avisa a "trava de segurança" do index.html que o código rodou
+window.__ESTADO = ESTADO;   // usado só nos testes
+
+if (window.gsap && window.ScrollTrigger) {
+  const lenis = iniciarRolagem();
+  window.__lenis = lenis;   // usado só nos testes
+  if (lenis) lenis.stop();
+  iniciarPreloader(document.fonts ? document.fonts.ready : Promise.resolve(), () => {
+    document.body.classList.remove('carregando');
+    if (lenis) lenis.start();
+    ScrollTrigger.refresh();
+    animarEntrada();
+  });
+  iniciarCursor(ESTADO.reduzMovimento);
+  // fim: "ver crescer de novo" volta ao topo devagar, e a árvore "descresce" até virar semente
+  iniciarBotaoMagnetico(document.getElementById('btn-denovo'), () => {
+    if (lenis) lenis.scrollTo(0, { duration: 5, easing: (x) => 1 - Math.pow(1 - x, 3) });
+    else scrollTo({ top: 0, behavior: 'smooth' });
+  });
+} else {
+  // Sem as bibliotecas de animação (sem internet): mostra a árvore pronta.
+  Object.assign(ESTADO, { entrada: 1, semente: 0, crescer: 1, progCamera: 8, visaoGeral: 1 });
+  ESTADO.galhos.forEach((g) => { g.crescer = 1; });
+  document.getElementById('preloader')?.remove();
+  document.body.classList.remove('carregando');
+  document.body.classList.add('sem-animacao');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit de slides 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilo.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body class="carregando modo-slides">
+
+<!-- ============ CAMADAS DA TELA (de trás para frente) ============ -->
+<div id="bg"></div>
+
+<!-- frases gigantes de cada slide, ATRÁS do 3D (data-slide = número do slide, começando em 0) -->
+<div id="frases" aria-hidden="true">
+  <h2 class="frase" data-slide="0">
+    <span class="linha"><span>Sua ideia</span></span>
+    <span class="linha"><span class="destaque">em 3D</span></span>
+  </h2>
+  <h2 class="frase" data-slide="1">
+    <span class="linha"><span>Cada slide</span></span>
+    <span class="linha"><span>um <span class="destaque">momento</span></span></span>
+  </h2>
+  <h2 class="frase" data-slide="2">
+    <span class="linha"><span>Os dados</span></span>
+    <span class="linha"><span class="destaque">aparecem</span></span>
+  </h2>
+  <h2 class="frase" data-slide="3">
+    <span class="linha"><span>Obrigado</span></span>
+    <span class="linha"><span class="destaque">perguntas?</span></span>
+  </h2>
+</div>
+
+<canvas id="gl"></canvas>
+
+<!-- textos pequenos de cada slide, NA FRENTE do 3D -->
+<div id="textos">
+  <div class="slide-texto" data-slide="0"><span class="kicker">Slide 1 · abertura</span>Use as setas ← →, o clique ou o passador de slides. F = tela cheia.</div>
+  <div class="slide-texto" data-slide="1"><span class="kicker">Slide 2 · transformação</span>A câmera viaja e o objeto muda de forma e de cor entre os slides.</div>
+  <div class="slide-texto centro" data-slide="3"><span class="kicker">Slide 4 · fim</span>Volte ao início pelo botão ou pela tecla Home.
+    <button class="btn-magnetico" id="btn-inicio" type="button"><span>Do <br>início</span></button></div>
+</div>
+
+<!-- painel de dados (aparece no slide 3 pelo ESTADO.painel) -->
+<div id="paineis">
+  <section class="painel" id="painel">
+    <span class="kicker">Exemplo de painel</span>
+    <div class="p-numero"><b id="p-num">0</b><span>pessoas alcançadas</span></div>
+    <p class="p-texto">O número conta e o gráfico cresce na transição para este slide.</p>
+    <svg class="p-grafico" id="p-grafico" viewBox="0 0 300 120"></svg>
+    <div class="p-selo">Dados de exemplo</div>
+  </section>
+</div>
+
+<div id="ui">
+  <nav><div class="logo">MARCA</div></nav>
+  <div class="controles">
+    <span class="contador"><b id="n-atual">01</b> / <span id="n-total">04</span></span>
+    <span class="dica">← → navegar · F tela cheia</span>
+  </div>
+  <div class="progresso" id="progresso"></div>
+  <div id="preloader"><div class="pl-txt">Preparando<br>a apresentação</div><div class="pl-num">0</div></div>
+</div>
+
+<div id="sem-3d">
+  <span class="kicker">Versão simples</span>
+  <h2>Apresentação</h2>
+  <p>O 3D não carregou (sem internet ou navegador sem 3D). Tente de novo com internet, no Edge ou no Chrome.</p>
+</div>
+
+<script>
+  setTimeout(function () {
+    var pl = document.getElementById('preloader');
+    if (pl && !window.__ABRIU) { pl.remove(); document.body.classList.remove('carregando'); document.body.classList.add('sem-animacao'); }
+  }, 9000);
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

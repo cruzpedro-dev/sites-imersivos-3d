@@ -1,0 +1,160 @@
+/* ============ Exemplo: o Ipê (Viveiro Exemplo, empresa fictícia) ============
+   Paleta: tudo CLARO e VIVO.
+   - Natureza (fundos, madeira, flores): tons naturais e luminosos.
+   - Cores da marca (verde-escuro, amarelo-ipê, terracota) só em textos, destaques, dados e gráficos.
+*/
+:root{
+  --marca:#1F5135; --ouro:#E0A40B; --terra:#C8553D; --terra-forte:#A8432F;
+  --creme:#f8f3ea; --texto:#1c2a20; --mut:rgba(28,42,32,.68);
+  --vidro:rgba(255,255,255,.66); --borda:rgba(31,81,53,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--creme)}
+html.lenis, html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+body{background:var(--creme);color:var(--texto);font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+body.carregando{overflow:hidden}
+::selection{background:var(--terra);color:#fff}
+
+/* ---------- camadas da tela ---------- */
+#bg{position:fixed;inset:0;z-index:0;background:var(--creme)}
+/* luz suave de "manhã" por cima da cor de fundo */
+#bg::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 80% 60% at 50% 18%,rgba(255,255,255,.75),rgba(255,255,255,0) 70%),
+             radial-gradient(ellipse 70% 40% at 50% 100%,rgba(255,226,180,.35),rgba(255,226,180,0) 70%)}
+#frases{position:fixed;inset:0;z-index:1;pointer-events:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;display:block}
+#conteudo{position:relative;z-index:3}
+#paineis{position:fixed;inset:0;z-index:4;pointer-events:none}
+#ui{position:relative;z-index:5}
+
+/* ---------- frases gigantes (verde-escuro, destaque em terracota) ---------- */
+.frase{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:Syne,sans-serif;font-weight:800;text-transform:uppercase;text-align:center;
+  font-size:clamp(40px,min(9.6vw,19vh),190px);line-height:.88;letter-spacing:-.045em;color:var(--marca)}
+.frase .linha{display:block;overflow:hidden;padding:0 .05em .02em;white-space:nowrap}
+.frase .linha>span{display:inline-block;will-change:transform}
+/* destaque (o efeito "só contorno" mostra linhas internas da fonte Syne, por isso cor cheia) */
+.frase .contorno{color:var(--terra)}
+/* nomes dos galhos: uma linha só, menor (VOLUNTÁRIOS tem 11 letras), com o número pequeno em cima */
+.frase-galho{font-size:clamp(34px,min(7.6vw,17vh),170px)}
+.frase-galho small{display:block;font-family:Inter,sans-serif;font-weight:500;font-size:14px;letter-spacing:.3em;
+  margin-bottom:.6em;color:var(--terra-forte)}
+
+/* ---------- seções (a altura define quanto tempo cada parte dura; bate com js/rolagem.js) ---------- */
+.secao{position:relative}
+#s-semente{height:150vh}
+#s-tronco{height:300vh}
+.secao-galho{height:200vh}
+#s-copa{height:200vh}
+.legenda-galho{top:60vh}
+
+/* ---------- vidro claro: legendas, rótulos, painéis ---------- */
+.legenda,.em-breve,.rotulo,.painel{background:var(--vidro);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--borda);box-shadow:0 18px 50px rgba(31,81,53,.12)}
+.kicker{display:block;font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--terra-forte);margin-bottom:12px;font-weight:600}
+.legenda{position:absolute;left:4vw;max-width:360px;font-size:15px;line-height:1.65;color:var(--mut);border-radius:14px;padding:18px 20px}
+.legenda b{color:var(--marca);font-weight:600}
+.legenda-inicial{top:calc(100vh - 170px)}
+.legenda-tronco{top:150vh}
+.dica-rolar{position:absolute;right:4vw;top:calc(100vh - 110px);display:flex;align-items:center;gap:12px;
+  font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.dica-rolar i{display:block;width:1px;height:56px;background:rgba(31,81,53,.18);position:relative;overflow:hidden}
+.dica-rolar i::after{content:"";position:absolute;left:0;top:-100%;width:100%;height:100%;background:var(--terra);animation:cair 1.8s infinite}
+@keyframes cair{to{top:100%}}
+.em-breve{position:absolute;left:4vw;bottom:12vh;max-width:380px;font-size:15px;line-height:1.65;color:var(--mut);border-radius:14px;padding:18px 20px}
+
+/* ---------- rótulos: seguem a ponta de cada galho na tela ---------- */
+.rotulo{position:absolute;left:0;top:0;display:flex;align-items:center;gap:10px;opacity:0;will-change:transform,opacity;
+  font-size:13px;font-weight:500;letter-spacing:.04em;color:var(--texto);white-space:nowrap;
+  border-radius:99px;padding:6px 14px 6px 8px;margin:-16px 0 0 -9px}
+.rotulo b{font-family:Syne,sans-serif;font-weight:700;color:var(--terra-forte)}
+.rotulo i{width:10px;height:10px;border-radius:50%;background:var(--terra);position:relative;flex:none}
+.rotulo i::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--terra);animation:pulso 1.8s infinite}
+@keyframes pulso{from{transform:scale(.4);opacity:1}to{transform:scale(1.6);opacity:0}}
+
+/* ---------- painéis de dados (Camada 3) ---------- */
+.painel{position:absolute;right:4vw;top:50%;width:min(430px,36vw);border-radius:22px;padding:26px 26px 20px;
+  opacity:0;visibility:hidden;transform:translateY(calc(-50% + var(--sobe,0px)));color:var(--texto)}
+.p-numero{display:flex;align-items:baseline;gap:12px;margin:4px 0 8px;flex-wrap:wrap}
+.p-numero b{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(44px,4.6vw,72px);letter-spacing:-.03em;line-height:1;color:var(--marca)}
+.p-numero span{font-size:14px;color:var(--mut)}
+.p-texto{font-size:14px;line-height:1.6;color:var(--mut);margin-bottom:16px}
+.p-grafico{width:100%;height:auto;display:block;overflow:visible}
+.p-grafico text{font-family:Inter,sans-serif;font-size:10.5px;fill:rgba(28,42,32,.6)}
+.p-grafico .valor{fill:var(--texto);font-weight:600}
+.p-grafico .eixo{stroke:rgba(31,81,53,.18)}
+.p-grafico .trilho{stroke:rgba(31,81,53,.08)}
+.p-grafico .area{fill:url(#grad-area)}
+.p-selo{margin-top:12px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--terra-forte)}
+
+/* ---------- interface ---------- */
+nav{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;
+  padding:22px 4vw;pointer-events:none;color:var(--marca)}
+.logo{font-family:Syne,sans-serif;font-weight:800;font-size:22px;letter-spacing:-.02em}
+.logo small{font-family:Inter,sans-serif;font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-left:10px;opacity:.75}
+.menu{display:flex;gap:6px;pointer-events:auto}
+.menu a{font-size:12px;font-weight:500;letter-spacing:.06em;color:var(--marca);text-decoration:none;padding:7px 12px;border-radius:99px;
+  border:1px solid transparent;transition:background .3s,border-color .3s,color .3s}
+.menu a b{font-family:Syne,sans-serif;color:var(--terra-forte);margin-right:5px}
+.menu a:hover,.menu a.ativo{background:var(--vidro);border-color:var(--borda)}
+.selo{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:600;
+  background:rgba(255,255,255,.7);border:1px solid var(--terra);color:var(--terra-forte);padding:6px 14px;border-radius:99px;
+  backdrop-filter:blur(6px);white-space:nowrap}
+
+/* ---------- final: texto + botão magnético (aparece na última tela) ---------- */
+.final{position:absolute;right:4vw;top:calc(100vh + 13vh);max-width:300px;display:flex;flex-direction:column;
+  align-items:flex-end;gap:14px;text-align:right;font-size:15px;line-height:1.6;color:var(--mut)}
+.final .kicker{margin:0}
+.btn-magnetico{width:150px;height:150px;border-radius:50%;border:0;background:var(--terra);color:#fff;margin-top:6px;
+  font-family:Syne,sans-serif;font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;line-height:1.2;
+  box-shadow:0 22px 50px rgba(200,85,61,.38);cursor:pointer;will-change:transform;transition:background .3s}
+.btn-magnetico:hover{background:var(--terra-forte)}
+
+/* ---------- cursor personalizado (só computador) ---------- */
+.cursor{position:fixed;left:0;top:0;z-index:30;pointer-events:none}
+.cursor i{display:block;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--marca);border-radius:50%;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),background .35s,border-color .35s}
+.cursor i::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--terra)}
+.cursor.sobre-link i{transform:scale(1.9);background:rgba(200,85,61,.14);border-color:var(--terra)}
+body.com-cursor,body.com-cursor a,body.com-cursor button{cursor:none}
+
+/* ---------- versão simples (sem internet ou sem 3D) ---------- */
+#sem-3d{display:none}
+.sem-animacao #sem-3d,.sem-webgl #sem-3d{display:block;position:relative;z-index:6;max-width:620px;margin:20vh auto;padding:30px;
+  border-radius:20px;background:var(--vidro);border:1px solid var(--borda);font-size:15px;line-height:1.7;color:var(--mut)}
+#sem-3d h2{font-family:Syne,sans-serif;font-weight:800;font-size:34px;color:var(--marca);margin-bottom:12px}
+#sem-3d p+p{margin-top:10px}
+#sem-3d b{color:var(--marca)}
+.sem-animacao #conteudo,.sem-webgl #conteudo,.sem-webgl #frases,.sem-animacao .menu,.sem-webgl .menu{display:none}
+
+#preloader{position:fixed;inset:0;z-index:10;background:var(--marca);color:#fff;display:flex;align-items:flex-end;justify-content:space-between;padding:4vw}
+.pl-num{font-family:Syne,sans-serif;font-weight:800;font-size:18vw;line-height:.8;letter-spacing:-.04em}
+.pl-txt{font-size:13px;letter-spacing:.2em;text-transform:uppercase;opacity:.8;line-height:1.7}
+
+/* ---------- celular ---------- */
+@media (max-width:1100px){ .menu a span{display:none} }
+@media (max-width:760px){
+  .frase{font-size:8.8vw}
+  .frase-galho{font-size:7.4vw}
+  .rotulo{font-size:11px}
+  .legenda,.em-breve{right:4vw;max-width:none;font-size:14px}
+  .dica-rolar{display:none}
+  .logo small{display:none}
+  .menu{display:none}
+  .painel{left:4vw;right:4vw;width:auto;top:auto;bottom:62px;padding:18px;transform:translateY(var(--sobe,0px))}
+  .p-texto{display:none}
+  .p-numero b{font-size:40px}
+  .final{left:4vw;right:4vw;max-width:none;align-items:center;text-align:center;top:calc(100vh + 10vh);gap:10px}
+  .final p{display:none}
+  .btn-magnetico{width:auto;height:42px;padding:0 20px;border-radius:99px;font-size:12px}
+  .btn-magnetico br{display:none}
+  #frases #frase-copa{font-size:9.6vw}
+}
+/* a frase final fica embaixo: a copa e os rótulos ficam livres em cima */
+#frase-copa{justify-content:flex-end;padding-bottom:9vh;font-size:clamp(36px,min(8vw,15vh),160px)}
+@media (prefers-reduced-motion:reduce){ .dica-rolar i::after{animation:none} }
+
+/* ---------- sem animação (sem internet ou sem 3D): página continua legível ---------- */
+.sem-animacao #frases{display:none}

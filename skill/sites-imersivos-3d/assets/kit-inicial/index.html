@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit inicial · site imersivo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilo.css">
+<!-- Three.js com versão fixa (nunca "latest") -->
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body class="carregando">
+
+<!-- ============ CAMADAS DA TELA (de trás para frente) ============ -->
+<!-- 1. fundo (cor animada pela rolagem) -->
+<div id="bg"></div>
+
+<!-- 2. frases gigantes, ATRÁS do 3D -->
+<div id="frases" aria-hidden="true">
+  <h2 class="frase" id="frase-abertura">
+    <span class="linha"><span>Seu objeto</span></span>
+    <span class="linha"><span class="destaque">aqui</span></span>
+  </h2>
+  <h2 class="frase" id="frase-transforma">
+    <span class="linha"><span>Tudo muda</span></span>
+    <span class="linha"><span>com a <span class="destaque">rolagem</span></span></span>
+  </h2>
+  <h2 class="frase" id="frase-final">
+    <span class="linha"><span>Pronto para</span></span>
+    <span class="linha"><span class="destaque">crescer</span></span>
+  </h2>
+</div>
+
+<!-- 3. o 3D (canvas transparente) -->
+<canvas id="gl"></canvas>
+
+<!-- 4. seções que rolam: a ALTURA de cada uma é o "tempo" daquela parte (bate com js/rolagem.js) -->
+<main id="conteudo">
+  <section class="secao" id="s-abertura">
+    <div class="legenda" style="top:calc(100vh - 170px)">
+      <span class="kicker">Kit inicial</span>
+      Troque o objeto, as cores e as frases. Role para ver a história.
+    </div>
+  </section>
+  <section class="secao" id="s-transforma" data-fundo="#efe8ff"></section>
+  <section class="secao" id="s-conteudo" data-fundo="#fff0e4"></section>
+  <section class="secao" id="s-final" data-fundo="#e9f3df">
+    <div class="final">
+      <span class="kicker">Fim da história</span>
+      <button class="btn-magnetico" id="btn-denovo" type="button"><span>Ver de <br>novo</span></button>
+    </div>
+  </section>
+</main>
+
+<!-- 5. painéis de conteúdo (aparecem conforme ESTADO.painel) -->
+<div id="paineis">
+  <section class="painel" id="painel">
+    <span class="kicker">Exemplo de painel</span>
+    <div class="p-numero"><b id="p-num">0</b><span>pessoas alcançadas</span></div>
+    <p class="p-texto">O número conta e o gráfico cresce com a rolagem. Volte e veja desfazer.</p>
+    <svg class="p-grafico" id="p-grafico" viewBox="0 0 300 120"></svg>
+    <div class="p-selo">Dados de exemplo</div>
+  </section>
+</div>
+
+<!-- 6. interface -->
+<div id="ui">
+  <nav><div class="logo">MARCA</div></nav>
+  <div id="preloader"><div class="pl-txt">Carregando<br>a experiência</div><div class="pl-num">0</div></div>
+</div>
+
+<!-- versão simples: só aparece se o 3D ou a internet falharem -->
+<div id="sem-3d">
+  <span class="kicker">Versão simples</span>
+  <h2>Kit inicial</h2>
+  <p>A animação em 3D não carregou (sem internet ou navegador sem 3D). Tente de novo com internet.</p>
+</div>
+
+<script>
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.scrollTo(0, 0);
+  // trava de segurança: se nada carregar em 9 s, mostra a versão simples
+  setTimeout(function () {
+    var pl = document.getElementById('preloader');
+    if (pl && !window.__ABRIU) { pl.remove(); document.body.classList.remove('carregando'); document.body.classList.add('sem-animacao'); }
+  }, 9000);
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

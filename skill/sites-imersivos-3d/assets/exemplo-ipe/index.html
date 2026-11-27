@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viveiro Exemplo · O Ipê</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilo.css">
+<!-- Onde buscar o Three.js (3D). Versão fixa, para nada mudar sozinho. -->
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body class="carregando">
+
+<!-- ============ CAMADAS DA TELA (de trás para frente) ============ -->
+
+<!-- 1. Fundo: a cor muda com a rolagem -->
+<div id="bg"></div>
+
+<!-- 2. Frases gigantes: ficam ATRÁS da árvore -->
+<div id="frases" aria-hidden="true">
+  <h2 class="frase" id="frase-semente">
+    <span class="linha"><span>Toda</span></span>
+    <span class="linha"><span class="contorno">grande</span></span>
+    <span class="linha"><span class="contorno">árvore</span></span>
+  </h2>
+  <h2 class="frase" id="frase-tronco">
+    <span class="linha"><span>Raízes que</span></span>
+    <span class="linha"><span>sustentam</span></span>
+  </h2>
+  <!-- uma frase por galho -->
+  <h2 class="frase frase-galho" id="frase-galho-1"><span class="linha"><span><small>01</small>Mudas</span></span></h2>
+  <h2 class="frase frase-galho" id="frase-galho-2"><span class="linha"><span><small>02</small>Áreas</span></span></h2>
+  <h2 class="frase frase-galho" id="frase-galho-3"><span class="linha"><span><small>03</small>Saúde</span></span></h2>
+  <h2 class="frase frase-galho" id="frase-galho-4"><span class="linha"><span><small>04</small>Avaliações</span></span></h2>
+  <h2 class="frase frase-galho" id="frase-galho-5"><span class="linha"><span><small>05</small>Voluntários</span></span></h2>
+  <h2 class="frase" id="frase-copa">
+    <span class="linha"><span>Crescer</span></span>
+    <span class="linha"><span>é o que</span></span>
+    <span class="linha"><span class="contorno">nos move</span></span>
+  </h2>
+</div>
+
+<!-- 3. O 3D (canvas transparente): árvore, semente, partículas -->
+<canvas id="gl"></canvas>
+
+<!-- 4. Conteúdo que rola (as seções dão o "tempo" da história) -->
+<main id="conteudo">
+  <section class="secao" id="s-semente">
+    <div class="legenda legenda-inicial">
+      <span class="kicker">Viveiro Exemplo</span>
+      Toda grande árvore começa <b>pequena</b>. Role a página e veja a semente virar ipê.
+    </div>
+    <div class="dica-rolar"><i></i>Role para plantar</div>
+  </section>
+
+  <section class="secao" id="s-tronco">
+    <div class="legenda legenda-tronco">
+      <span class="kicker">Nossas raízes</span>
+      O ipê cresce devagar, com <b>raízes fundas</b> e tronco firme,
+      e no fim do inverno se cobre de flores amarelas.
+    </div>
+  </section>
+
+  <!-- Um galho por seção. data-fundo = cor de fundo daquela parte (tons claros e naturais). -->
+  <section class="secao secao-galho" id="s-galho-1" data-fundo="#fbf3d6">
+    <div class="legenda legenda-galho"><span class="kicker">Galho 01 · Mudas</span>
+      Quantas mudas foram plantadas, por espécie.</div>
+  </section>
+  <section class="secao secao-galho" id="s-galho-2" data-fundo="#fff0e4">
+    <div class="legenda legenda-galho"><span class="kicker">Galho 02 · Áreas</span>
+      Onde plantamos: na cidade e no campo.</div>
+  </section>
+  <section class="secao secao-galho" id="s-galho-3" data-fundo="#e4f1f5">
+    <div class="legenda legenda-galho"><span class="kicker">Galho 03 · Saúde</span>
+      Quantas mudas vingaram, mês a mês.</div>
+  </section>
+  <section class="secao secao-galho" id="s-galho-4" data-fundo="#fbf2d4">
+    <div class="legenda legenda-galho"><span class="kicker">Galho 04 · Avaliações</span>
+      O que os voluntários acharam de cada mutirão.</div>
+  </section>
+  <section class="secao secao-galho" id="s-galho-5" data-fundo="#eef5e6">
+    <div class="legenda legenda-galho"><span class="kicker">Galho 05 · Voluntários</span>
+      Quem planta, e em quantos mutirões cada um participou.</div>
+  </section>
+
+  <section class="secao" id="s-copa">
+    <!-- fim da história -->
+    <div class="final">
+      <span class="kicker">Viveiro Exemplo · empresa fictícia</span>
+      <p>Uma árvore que cresce com cada muda, cada área e cada voluntário.</p>
+      <button class="btn-magnetico" id="btn-denovo" type="button"><span>Ver crescer <br>de novo</span></button>
+    </div>
+  </section>
+</main>
+
+<!-- Versão simples: aparece só se o 3D ou a internet falharem -->
+<div id="sem-3d">
+  <span class="kicker">Versão simples</span>
+  <h2>O ipê do Viveiro Exemplo</h2>
+  <p>A animação em 3D não carregou (sem internet ou navegador sem suporte a 3D).
+     O site conta a história de um ipê: da semente ao tronco, com cinco galhos:
+     <b>Mudas</b>, <b>Áreas</b>, <b>Saúde</b>, <b>Avaliações</b> e <b>Voluntários</b>,
+     cada um com um painel de dados de exemplo.</p>
+  <p>Tente abrir de novo com internet, no Edge ou no Chrome.</p>
+</div>
+
+<!-- 5. Painéis de dados (camada 3) e rótulos que seguem a ponta de cada galho -->
+<div id="paineis">
+  <div class="rotulo" data-galho="1"><i></i><b>01</b>Mudas</div>
+  <div class="rotulo" data-galho="2"><i></i><b>02</b>Áreas</div>
+  <div class="rotulo" data-galho="3"><i></i><b>03</b>Saúde</div>
+  <div class="rotulo" data-galho="4"><i></i><b>04</b>Avaliações</div>
+  <div class="rotulo" data-galho="5"><i></i><b>05</b>Voluntários</div>
+</div>
+
+<!-- 6. Interface: menu, selo, preloader -->
+<div id="ui">
+  <nav>
+    <div class="logo">Viveiro <small>Exemplo</small></div>
+    <!-- menu: leva direto ao painel de cada galho -->
+    <div class="menu">
+      <a href="#s-galho-1" data-galho="1"><b>01</b><span>Mudas</span></a>
+      <a href="#s-galho-2" data-galho="2"><b>02</b><span>Áreas</span></a>
+      <a href="#s-galho-3" data-galho="3"><b>03</b><span>Saúde</span></a>
+      <a href="#s-galho-4" data-galho="4"><b>04</b><span>Avaliações</span></a>
+      <a href="#s-galho-5" data-galho="5"><b>05</b><span>Voluntários</span></a>
+    </div>
+  </nav>
+  <div class="selo">Exemplo · empresa e dados fictícios</div>
+  <div id="preloader">
+    <div class="pl-txt">Viveiro Exemplo<br>plantando o ipê</div>
+    <div class="pl-num">0</div>
+  </div>
+</div>
+
+<script>
+  // Sempre começar do topo ao recarregar.
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.scrollTo(0, 0);
+  // Segurança: se o 3D ou a internet falharem, não deixar a tela presa no preloader.
+  setTimeout(function () {
+    var pl = document.getElementById('preloader');
+    if (pl && !window.__ABRIU) {
+      pl.remove();
+      document.body.classList.remove('carregando');
+      document.body.classList.add('sem-animacao');
+    }
+  }, 9000);
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+/* ============ Kit inicial · site imersivo ============
+   Troque as cores em :root pelas da marca. Padrão: fundo claro e vivo,
+   cor da marca só em textos, destaques e dados. */
+:root{
+  --marca:#4b2bb8; --marca-2:#7a5cf0; --destaque:#ff7a45; --destaque-forte:#e8602b;
+  --creme:#f8f3ea; --texto:#24162f; --mut:rgba(36,22,47,.68);
+  --vidro:rgba(255,255,255,.66); --borda:rgba(75,43,184,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--creme)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+body{background:var(--creme);color:var(--texto);font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+body.carregando{overflow:hidden}
+
+/* ---------- camadas ---------- */
+#bg{position:fixed;inset:0;z-index:0;background:var(--creme)}
+#bg::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 80% 60% at 50% 18%,rgba(255,255,255,.75),rgba(255,255,255,0) 70%),
+             radial-gradient(ellipse 70% 40% at 50% 100%,rgba(255,226,180,.35),rgba(255,226,180,0) 70%)}
+#frases{position:fixed;inset:0;z-index:1;pointer-events:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;display:block}
+#conteudo{position:relative;z-index:3}
+#paineis{position:fixed;inset:0;z-index:4;pointer-events:none}
+#ui{position:relative;z-index:5}
+
+/* ---------- frases gigantes ---------- */
+.frase{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:Syne,sans-serif;font-weight:800;text-transform:uppercase;text-align:center;color:var(--marca);
+  font-size:clamp(40px,min(9.6vw,19vh),190px);line-height:.88;letter-spacing:-.045em}
+.frase .linha{display:block;overflow:hidden;padding:0 .05em .02em;white-space:nowrap}
+.frase .linha>span{display:inline-block;will-change:transform}
+.frase .destaque{color:var(--destaque)}   /* cor cheia: com a Syne, contorno mostra linhas internas */
+
+/* ---------- seções (alturas = tempo; bate com js/rolagem.js) ---------- */
+.secao{position:relative}
+#s-abertura{height:150vh}
+#s-transforma{height:250vh}
+#s-conteudo{height:200vh}
+#s-final{height:200vh}
+
+/* ---------- vidro ---------- */
+.legenda,.painel{background:var(--vidro);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--borda);box-shadow:0 18px 50px rgba(75,43,184,.12)}
+.kicker{display:block;font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--destaque-forte);margin-bottom:12px;font-weight:600}
+.legenda{position:absolute;left:4vw;max-width:360px;font-size:15px;line-height:1.65;color:var(--mut);border-radius:14px;padding:18px 20px}
+
+/* ---------- painel ---------- */
+.painel{position:absolute;right:4vw;top:50%;width:min(420px,36vw);border-radius:22px;padding:26px;
+  opacity:0;visibility:hidden;transform:translateY(calc(-50% + var(--sobe,0px)))}
+.p-numero{display:flex;align-items:baseline;gap:12px;margin:4px 0 8px;flex-wrap:wrap}
+.p-numero b{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(44px,4.6vw,72px);letter-spacing:-.03em;line-height:1;color:var(--marca)}
+.p-numero span{font-size:14px;color:var(--mut)}
+.p-texto{font-size:14px;line-height:1.6;color:var(--mut);margin-bottom:14px}
+.p-grafico{width:100%;height:auto;display:block;overflow:visible}
+.p-grafico text{font-family:Inter,sans-serif;font-size:11px;fill:var(--mut)}
+.p-selo{margin-top:12px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--destaque-forte)}
+
+/* ---------- final + botão magnético ---------- */
+.final{position:absolute;right:4vw;top:calc(100vh + 13vh);display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+.btn-magnetico{width:140px;height:140px;border-radius:50%;border:0;background:var(--destaque);color:#fff;
+  font-family:Syne,sans-serif;font-weight:700;font-size:14px;text-transform:uppercase;line-height:1.2;
+  box-shadow:0 22px 50px rgba(255,122,69,.38);cursor:pointer;will-change:transform}
+
+/* ---------- interface ---------- */
+nav{position:fixed;top:0;left:0;right:0;padding:22px 4vw;pointer-events:none;color:var(--marca)}
+.logo{font-family:Syne,sans-serif;font-weight:800;font-size:22px}
+#preloader{position:fixed;inset:0;z-index:10;background:var(--marca);color:#fff;display:flex;align-items:flex-end;justify-content:space-between;padding:4vw}
+.pl-num{font-family:Syne,sans-serif;font-weight:800;font-size:18vw;line-height:.8;letter-spacing:-.04em}
+.pl-txt{font-size:13px;letter-spacing:.2em;text-transform:uppercase;opacity:.8;line-height:1.7}
+
+/* ---------- cursor (só computador) ---------- */
+.cursor{position:fixed;left:0;top:0;z-index:30;pointer-events:none}
+.cursor i{display:block;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--marca);border-radius:50%;transition:transform .35s,background .35s}
+.cursor.sobre-link i{transform:scale(1.9);background:rgba(255,122,69,.14);border-color:var(--destaque)}
+body.com-cursor,body.com-cursor a,body.com-cursor button{cursor:none}
+
+/* ---------- celular ---------- */
+@media (max-width:760px){
+  .frase{font-size:9.4vw}
+  .legenda{right:4vw;max-width:none;font-size:14px}
+  .painel{left:4vw;right:4vw;width:auto;top:auto;bottom:24px;padding:18px;transform:translateY(var(--sobe,0px))}
+  .p-texto{display:none}
+  .final{left:4vw;right:4vw;align-items:center}
+  .btn-magnetico{width:auto;height:42px;padding:0 20px;border-radius:99px;font-size:12px}
+  .btn-magnetico br{display:none}
+}
+
+/* ---------- versão simples ---------- */
+#sem-3d{display:none}
+.sem-animacao #sem-3d,.sem-webgl #sem-3d{display:block;position:relative;z-index:6;max-width:600px;margin:20vh auto;padding:30px;
+  border-radius:20px;background:var(--vidro);border:1px solid var(--borda);line-height:1.7;color:var(--mut)}
+#sem-3d h2{font-family:Syne,sans-serif;font-size:32px;color:var(--marca);margin-bottom:10px}
+.sem-animacao #conteudo,.sem-webgl #conteudo,.sem-animacao #frases,.sem-webgl #frases{display:none}
