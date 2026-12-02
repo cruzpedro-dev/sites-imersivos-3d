@@ -30,6 +30,14 @@ e comece de `assets/kit-slides/`.
 O site também precisa **servir para algo**: o 3D guia, mas o conteúdo (textos, números, botões) tem que
 ser legível e útil — a lição do site da Caixa (ver `references/estilos-de-referencia.md`).
 
+**Referências extras (02/12/2026):**
+- `references/negocio-local.md`: **modo negócio local** (lava-jato, barbearia, oficina…). O 3D é o próprio serviço,
+  o agendamento leva 30 s com WhatsApp e há dados estruturados para aparecer no Google e nas IAs. Use quando o site for
+  para vender um serviço.
+- `references/modelos-3d.md`: como conseguir o modelo 3D (foto → 3D com IA, bibliotecas, escaneamento) e como deixá-lo leve.
+- `references/efeitos-premiados.md`: receitas curtas dos efeitos de igloo.inc, Lando Norris, Synchronized, Metalab,
+  jhey.dev, Josh Puckett e Shopify Editions.
+
 ## Fluxo de trabalho (siga nesta ordem)
 
 ### 0. Entender a referência
