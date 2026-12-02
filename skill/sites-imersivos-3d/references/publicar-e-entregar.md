@@ -92,7 +92,7 @@ Registrar as respostas no `PLANEJAMENTO.md` (seção "O que eu quero").
 |---|---|---|
 | **Cloudflare Pages** | site estático rápido no Brasil, analytics junto | grátis |
 | **Netlify** | formulário embutido, deploy arrastando a pasta | grátis (limites generosos) |
-| **GitHub Pages** | portfólio, projetos abertos | grátis |
+| **GitHub Pages** | portfólio, projetos abertos (não deixa configurar cabeçalhos de segurança: evitar para cliente) | grátis |
 | **Vercel** | sites com framework (Next) | grátis para uso pessoal; uso comercial pede plano pago |
 - Domínio `.com.br` no **Registro.br** (cerca de R$ 40/ano), **no nome/CPF/CNPJ do cliente**: o domínio é
   dele, não seu. Apontar o DNS para a hospedagem e ativar HTTPS (automático nas opções acima).
@@ -113,9 +113,11 @@ Registrar as respostas no `PLANEJAMENTO.md` (seção "O que eu quero").
 - [ ] Testado em celular real (Android e, se possível, iPhone)
 - [ ] Link compartilhado no WhatsApp mostra imagem e título certos
 - [ ] Analytics recebendo a primeira visita
+- [ ] Checklist de segurança (`seguranca.md`, seção 11) ok
 
 ## 9. Entrega ao cliente e manutenção
-- Entregar: link do site, acessos (hospedagem, domínio, analytics) **no e-mail do cliente**, e um guia de 1
+- Entregar: link do site, acessos (hospedagem, domínio, analytics) **no e-mail do cliente**, com 2FA ligado
+  e você como convidado (ver `seguranca.md`), e um guia de 1
   página "como pedir mudança" (o que é fácil mudar: textos, preços, fotos).
 - Guardar o projeto num repositório (privado) com o histórico; a pasta com `PLANEJAMENTO.md` atualizado.
 - Depois de 1 semana: conferir Search Console (indexado?), analytics (cliques no WhatsApp) e corrigir o que

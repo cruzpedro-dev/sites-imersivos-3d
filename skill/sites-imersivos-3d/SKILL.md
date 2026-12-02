@@ -32,7 +32,8 @@ ser legível e útil — a lição do site da Caixa (ver `references/estilos-de-
 
 **Site bonito que não funciona não serve.** Todo site sai com texto que vende (`references/design-e-texto.md`),
 acessível (`references/acessibilidade.md`), rápido em qualquer celular (`references/robustez-e-desempenho.md`) e,
-quando for publicado, com SEO, privacidade e entrega certas (`references/publicar-e-entregar.md`).
+quando for publicado, com SEO, privacidade e entrega certas (`references/publicar-e-entregar.md`) e
+**seguro** (`references/seguranca.md`: contas, chaves, cabeçalhos, formulários, envio de arquivos, domínio).
 Site de **negócio local** (lava-jato, barbearia, oficina…): siga também `references/negocio-local.md`.
 
 ## Fluxo de trabalho (siga nesta ordem)
@@ -75,7 +76,7 @@ PLANEJAMENTO e **espere o ok antes da próxima camada**.
 ### 4. Publicar e entregar (só quando o usuário pedir)
 Siga `references/publicar-e-entregar.md`: `<head>` completo (SEO e compartilhamento), formulário/WhatsApp,
 analytics sem cookies, página de Privacidade, hospedagem grátis + domínio no nome do cliente, checklist final
-e Lighthouse no celular. Publicar é ação externa: confirme antes.
+e Lighthouse no celular, mais o checklist de `references/seguranca.md`. Publicar é ação externa: confirme antes.
 
 ## Decisões padrão (use, a menos que haja motivo)
 
@@ -128,7 +129,8 @@ e Lighthouse no celular. Publicar é ação externa: confirme antes.
 | `references/acessibilidade.md` | Na camada 4: teclado, contraste, leitor de tela, reduzir movimento, como testar |
 | `references/robustez-e-desempenho.md` | Na camada 4: metas de velocidade, imagens, 3D que se adapta ao aparelho, iPhone/Safari, falhas de WebGL |
 | `references/publicar-e-entregar.md` | Site de cliente ou para publicar: briefing, SEO, formulários, LGPD, hospedagem, domínio, checklist final, entrega |
-| `references/negocio-local.md` | Site para vender um serviço local: 3D do serviço, agendar pelo WhatsApp, aparecer no Google e nas IAs |
+| `references/seguranca.md` | Antes de publicar ou vender, e sempre que houver formulário, envio de arquivo, login ou banco: contas com 2FA, segredos, cabeçalhos/CSP, os 7 ataques de upload, domínio, o que fazer se invadirem |
+| `references/negocio-local.md` | Site para vender um serviço local: 3D do serviço, agendar pelo WhatsApp, painel do dono, aparecer no Google e nas IAs |
 | `references/modelos-3d.md` | Quando precisar de um modelo 3D: foto → 3D com IA, bibliotecas, escaneamento, deixar leve |
 | `references/efeitos-premiados.md` | Ao escolher um efeito de destaque: receitas curtas dos sites premiados |
 | `assets/kit-inicial/` | Copiar para começar um site novo |

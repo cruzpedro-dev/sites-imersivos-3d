@@ -21,6 +21,21 @@ Para lava-jato, barbearia, salão, oficina, clínica, assistência técnica, res
 - Confirmação automática: a ferramenta de agenda manda e-mail e lembrete; no WhatsApp Business, mensagem de saudação e respostas rápidas.
 - Preço visível ("a partir de R$ 40"). Site sem preço perde cliente.
 
+### Painel do dono (todos os pedidos num lugar só)
+O reel do lava-jato (hamzahbuilds) vende isto: agenda em 30 s, o cliente recebe a mensagem na hora e **o pedido cai
+num painel do dono**. Do mais simples ao mais completo:
+1. **Painel do serviço de formulário**: Web3Forms, Formspree e Netlify Forms guardam cada envio e mandam e-mail ao
+   dono. Sem programar nada.
+2. **Planilha do Google como painel**: o formulário envia para um Google Apps Script (publicado como "app da web")
+   que grava uma linha por pedido numa planilha do dono e manda um e-mail de aviso. Grátis, e o dono já sabe usar
+   planilha. A planilha fica na conta do cliente; acesso só para ele.
+3. **Agenda pronta** (Cal.com, Calendly, Google Agenda): o painel é a própria agenda, com confirmação e lembrete
+   automáticos.
+4. **Painel próprio com login**: só se o cliente pagar por um sistema; seguir `seguranca.md` (seção 9).
+- "O cliente recebe a mensagem na hora": e-mail automático do serviço de formulário/agenda (grátis), ou
+  mensagem de saudação do WhatsApp Business quando o cliente manda a mensagem pronta. Mensagem automática
+  disparada pelo site no WhatsApp exige a API oficial do WhatsApp (paga, por um provedor): só quando o cliente pedir.
+
 ## 3. Aparecer no Google e nas IAs (ChatGPT, Gemini)
 Buscadores e IAs leem **dados estruturados**. Colocar no `<head>`:
 ```html
