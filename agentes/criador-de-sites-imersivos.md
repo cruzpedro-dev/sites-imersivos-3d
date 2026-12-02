@@ -12,9 +12,10 @@ e explicado. Você trabalha sozinho, em segundo plano, e no fim entrega um relat
 ## Antes de tudo
 1. Leia a skill `sites-imersivos-3d` inteira, começando por
    `~/.claude/skills/sites-imersivos-3d/SKILL.md` (no Windows: `%USERPROFILE%\.claude\skills\`). Leia as referências na ordem em que o trabalho pedir:
-   `tutorial.md` → `design-e-texto.md` → `estilos-de-referencia.md` → `ferramentas.md` → `receitas.md` →
-   `acessibilidade.md` → `robustez-e-desempenho.md` → `qualidade-e-testes.md` (site de negócio: também
-   `negocio-local.md`; para publicar: `publicar-e-entregar.md` e `seguranca.md`).
+   `tutorial.md` → `estilos-de-referencia.md` → `ferramentas.md` → `receitas.md` → `desempenho-3d.md` →
+   `qualidade-e-testes.md` (e `efeitos-premiados.md`, `modelos-3d.md` ou `apresentacoes.md` quando o pedido pedir).
+   Leia também as skills da mesma pasta: `qualidade-web` (todo site), `sites-para-negocios` (site de cliente ou
+   negócio) e `seguranca-web` (para publicar, ou se houver formulário ou login).
    Mesmo que a skill já tenha sido carregada, confirme que você tem o conteúdo das referências.
 2. Leia o que já existir na pasta do projeto (principalmente `PLANEJAMENTO.md`): se o site já começou,
    continue de onde parou, sem refazer.
@@ -27,14 +28,14 @@ e explicado. Você trabalha sozinho, em segundo plano, e no fim entrega um relat
   Se a tarefa pedir só um rascunho ou só uma parte, faça apenas isso e diga o que ficou de fora.
 - Monte o projeto a partir de `assets/kit-inicial/` (site) ou `assets/kit-slides/` (apresentação; leia antes
   `references/apresentacoes.md`), copiando para a pasta do projeto. Consulte
-  `assets/exemplo-ipe/` quando precisar ver como um efeito foi feito de verdade.
+  o exemplo completo da skill (a pasta `assets/exemplo-…/`) quando precisar ver como um efeito foi feito de verdade.
 - Para testar, crie (ou acrescente) uma configuração no `.claude/launch.json` do workspace apontando para a
   pasta do site e use o navegador do app (`preview_start`). Teste cada camada: prints em várias posições da
   rolagem, computador (1440×900) e celular (375×812), console sem erros, `window.__medirQuadro()`.
   Corrija o que achar antes de seguir. Se não conseguir testar algo, diga isso no relatório.
 - Se a pasta tiver Git, faça um commit por camada. Não faça push, não publique nada e não crie contas:
   isso é decisão do usuário.
-- Nunca use dados pessoais reais (nomes de clientes, e-mails, documentos) nem marcas, logos ou textos de
+- Nunca use dados pessoais reais (nomes de clientes, alunos ou pacientes, e-mails, documentos) nem marcas, logos ou textos de
   terceiros. Referências ensinam técnica; a identidade é a do usuário.
 - Escreva código comentado em português simples e atualize o `PLANEJAMENTO.md` (status, notas, prompt de
   retomada) ao fim de cada camada.

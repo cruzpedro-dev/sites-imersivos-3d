@@ -3,11 +3,12 @@
 Para lava-jato, barbearia, salão, oficina, clínica, assistência técnica, restaurante. O objetivo não é
 "impressionar": é **a pessoa agendar ou chamar no WhatsApp**. O 3D serve para isso.
 
-## 1. O objeto 3D é o próprio serviço
+## 1. Com 3D: o objeto é o próprio serviço
+O visual 3D é feito com a skill `sites-imersivos-3d`.
 - Lava-jato: o carro sujo fica limpo e brilhando conforme rola (material de `roughness` alto → baixo; a sujeira é uma textura que some).
 - Barbearia: a silhueta com o corte se formando; antes × depois.
-- Assistência de celular: o celular abre em vista explodida e a peça trocada acende (estilo 3 de `estilos-de-referencia.md`).
-- Sem modelo pronto? Ver `modelos-3d.md` (foto → 3D) ou usar uma forma simples estilizada.
+- Assistência de celular: o celular abre em vista explodida e a peça trocada acende (estilo 3 de `estilos-de-referencia.md` da skill `sites-imersivos-3d`).
+- Sem modelo pronto? Ver `modelos-3d.md` da skill `sites-imersivos-3d` (foto → 3D) ou usar uma forma simples estilizada.
 - No máximo 3–4 seções: o que faz → como é → preço → agendar.
 
 ## 2. Agendar em 30 segundos
@@ -31,7 +32,7 @@ num painel do dono**. Do mais simples ao mais completo:
    planilha. A planilha fica na conta do cliente; acesso só para ele.
 3. **Agenda pronta** (Cal.com, Calendly, Google Agenda): o painel é a própria agenda, com confirmação e lembrete
    automáticos.
-4. **Painel próprio com login**: só se o cliente pagar por um sistema; seguir `seguranca.md` (seção 9).
+4. **Painel próprio com login**: só se o cliente pagar por um sistema; seguir a skill `seguranca-web` (seção 9).
 - "O cliente recebe a mensagem na hora": e-mail automático do serviço de formulário/agenda (grátis), ou
   mensagem de saudação do WhatsApp Business quando o cliente manda a mensagem pronta. Mensagem automática
   disparada pelo site no WhatsApp exige a API oficial do WhatsApp (paga, por um provedor): só quando o cliente pedir.
@@ -65,8 +66,9 @@ Buscadores e IAs leem **dados estruturados**. Colocar no `<head>`:
 - Testar em https://search.google.com/test/rich-results e https://validator.schema.org.
 
 ## 4. Leve e rápido
-- Público de negócio local abre no celular, no 4G. Meta: primeira tela em menos de 3 s.
-- Modelo `.glb` com menos de 2 MB (ver `modelos-3d.md`); 3D só depois que a página aparecer; versão sem 3D no celular fraco.
+- Público de negócio local abre no celular, no 4G. Meta: primeira tela em menos de 3 s (metas e como medir:
+  skill `qualidade-web`).
+- Modelo `.glb` com menos de 2 MB (ver `modelos-3d.md` da skill `sites-imersivos-3d`); 3D só depois que a página aparecer; versão sem 3D no celular fraco.
 - Hospedagem grátis: GitHub Pages, Netlify ou Cloudflare Pages + domínio `.com.br` (cerca de R$ 40/ano).
 
 ## Checklist de entrega

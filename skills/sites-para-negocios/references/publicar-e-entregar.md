@@ -100,9 +100,9 @@ Registrar as respostas no `PLANEJAMENTO.md` (seção "O que eu quero").
 - Publicar a **pasta com arquivos separados** (não a versão única), para o navegador guardar em cache cada parte.
 
 ## 8. Checklist final antes de publicar
-- [ ] Checklist de `qualidade-e-testes.md` ok (console, prints, celular, reduzir movimento, sem 3D)
+- [ ] Site 3D: checklist de `qualidade-e-testes.md` da skill `sites-imersivos-3d` ok (console, prints, celular, reduzir movimento, sem 3D)
 - [ ] Lighthouse no celular: Desempenho ≥ 80, Acessibilidade ≥ 95, Boas práticas ≥ 95, SEO 100
-- [ ] Teclado e contraste ok (`acessibilidade.md`)
+- [ ] Teclado e contraste ok (skill `qualidade-web`)
 - [ ] `<head>` completo: title, description, canonical, OG com imagem, favicon, manifest
 - [ ] JSON-LD validado (negócio local); `robots.txt` e `sitemap.xml`
 - [ ] Todos os links e botões testados (WhatsApp abre com a mensagem certa; telefone liga; mapa abre)
@@ -113,11 +113,11 @@ Registrar as respostas no `PLANEJAMENTO.md` (seção "O que eu quero").
 - [ ] Testado em celular real (Android e, se possível, iPhone)
 - [ ] Link compartilhado no WhatsApp mostra imagem e título certos
 - [ ] Analytics recebendo a primeira visita
-- [ ] Checklist de segurança (`seguranca.md`, seção 11) ok
+- [ ] Checklist de segurança (skill `seguranca-web`, seção 11) ok
 
 ## 9. Entrega ao cliente e manutenção
 - Entregar: link do site, acessos (hospedagem, domínio, analytics) **no e-mail do cliente**, com 2FA ligado
-  e você como convidado (ver `seguranca.md`), e um guia de 1
+  e você como convidado (ver a skill `seguranca-web`), e um guia de 1
   página "como pedir mudança" (o que é fácil mudar: textos, preços, fotos).
 - Guardar o projeto num repositório (privado) com o histórico; a pasta com `PLANEJAMENTO.md` atualizado.
 - Depois de 1 semana: conferir Search Console (indexado?), analytics (cliques no WhatsApp) e corrigir o que

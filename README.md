@@ -1,4 +1,4 @@
-# Sites imersivos 3D: skill e agente para o Claude Code
+# Skills para IA: minha coleção de skills e agentes para o Claude Code
 
 🇧🇷 [Português](#português) · 🇺🇸 [English](#english)
 
@@ -6,87 +6,73 @@
 
 ## Português
 
-Uma **skill** e um **agente** para o [Claude Code](https://claude.com/claude-code) que ensinam e executam a
-construção de **sites imersivos de rolagem em 3D**: um objeto 3D central que cresce ou se transforma enquanto a
-pessoa rola a página, frases gigantes atrás do objeto, fundo que muda de cor por seção, câmera que viaja e
-gráficos que "nascem" do 3D. Também cria **apresentações (slides) em 3D** que abrem no navegador.
+Uma coleção de **skills** (manuais que o Claude lê sozinho quando o assunto aparece) e **agentes**
+(ajudantes que fazem uma tarefa inteira em segundo plano) para o [Claude Code](https://claude.com/claude-code).
+Cada skill cuida de **um tema**. Quando um pedido envolve vários temas, várias skills entram juntas.
+
+### Skills
+| Skill | O que faz | Quando entra |
+|---|---|---|
+| [`sites-imersivos-3d`](skills/sites-imersivos-3d/SKILL.md) | Sites e apresentações com 3D que muda com a rolagem (Three.js + GSAP + Lenis): objeto 3D que cresce ou se transforma, frases gigantes atrás dele, câmera que viaja, gráficos que "nascem" do 3D. Traz kits prontos e um exemplo completo | Pedido de site, landing page, portfólio ou slides "em 3D", "imersivo", "animado", "estilo Lusion/Apple" |
+| [`sites-para-negocios`](skills/sites-para-negocios/SKILL.md) | Briefing, texto que vende, design, negócio local (WhatsApp, preço, painel do dono, aparecer no Google e nas IAs), SEO, LGPD, hospedagem, domínio, entrega ao cliente | Site para cliente, empresa ou negócio local, com ou sem 3D; publicar e entregar |
+| [`qualidade-web`](skills/qualidade-web/SKILL.md) | Acessibilidade (WCAG 2.2 AA) e velocidade (Core Web Vitals, imagens, fontes, Lighthouse) | Acabamento de qualquer site e antes de publicar; "está lento", "nota baixa no Lighthouse" |
+| [`seguranca-web`](skills/seguranca-web/SKILL.md) | Contas com 2FA, chaves fora do código, cabeçalhos/CSP, formulários, os 7 ataques de envio de arquivo, domínio e e-mail, login e banco, o que fazer se invadirem | Antes de publicar ou vender; sempre que houver formulário, envio de arquivo, login ou chave de API |
+
+### Agentes
+| Agente | O que faz | Quando entra |
+|---|---|---|
+| [`criador-de-sites-imersivos`](agentes/criador-de-sites-imersivos.md) | Faz um site ou apresentação 3D sozinho, de ponta a ponta, e entrega um relatório | *"usa o agente criador de sites para fazer um rascunho de X"* |
 
 O próprio agente construiu a primeira versão do meu portfólio: [cruzpedro-dev.github.io](https://cruzpedro-dev.github.io).
 
-### O que tem aqui
-| Pasta | O que é |
-|---|---|
-| `skill/sites-imersivos-3d/SKILL.md` | O manual principal: fluxo de trabalho, regras e erros que já foram corrigidos |
-| `skill/sites-imersivos-3d/references/` | Tutorial, estilos de referência, ferramentas, receitas de código, testes de qualidade, apresentações, design e texto, acessibilidade, desempenho, publicação, segurança, negócio local, modelos 3D |
-| `skill/sites-imersivos-3d/assets/kit-inicial/` | Ponto de partida de um site (Three.js + GSAP + Lenis) |
-| `skill/sites-imersivos-3d/assets/kit-slides/` | Ponto de partida de uma apresentação 3D |
-| `skill/sites-imersivos-3d/assets/exemplo-ipe/` | Exemplo completo: um ipê cresce com a rolagem e as flores viram gráficos (empresa e dados **fictícios**) |
-| `agente/criador-de-sites-imersivos.md` | Agente que faz o site sozinho, de ponta a ponta, e entrega um relatório |
-
-### Ver o exemplo
-Abra `skill/sites-imersivos-3d/assets/exemplo-ipe/site-ipe.html` com dois cliques (Edge ou Chrome, com internet).
-
-### Instalar no Claude Code
+### Instalar
 ```bash
-git clone https://github.com/cruzpedro-dev/sites-imersivos-3d.git
+git clone https://github.com/cruzpedro-dev/skills-para-ia.git
+cd skills-para-ia
 ```
-Depois copie as pastas para a sua configuração do Claude Code:
+- **Windows (PowerShell):** `powershell -ExecutionPolicy Bypass -File .\instalar.ps1`
+- **macOS, Linux ou Git Bash:** `bash instalar.sh`
 
-- **Windows (PowerShell)**
-  ```powershell
-  Copy-Item -Recurse .\sites-imersivos-3d\skill\sites-imersivos-3d "$env:USERPROFILE\.claude\skills\"
-  Copy-Item .\sites-imersivos-3d\agente\criador-de-sites-imersivos.md "$env:USERPROFILE\.claude\agents\"
-  ```
-- **macOS / Linux**
-  ```bash
-  mkdir -p ~/.claude/skills ~/.claude/agents
-  cp -r sites-imersivos-3d/skill/sites-imersivos-3d ~/.claude/skills/
-  cp sites-imersivos-3d/agente/criador-de-sites-imersivos.md ~/.claude/agents/
-  ```
+O instalador copia todas as skills para `~/.claude/skills` e todos os agentes para `~/.claude/agents`.
+Para **atualizar**, rode `git pull` e o instalador de novo. Depois, abra uma conversa nova no Claude Code.
 
 ### Como usar
-- **Criar junto, aprovando camada por camada:** peça no Claude Code algo como *"quero um site 3D de rolagem
-  para minha cafeteria"*. A skill entra sozinha.
+- **Criar junto, aprovando etapa por etapa:** peça algo como *"quero um site 3D de rolagem para a minha
+  cafeteria"*. As skills certas entram sozinhas.
 - **Delegar:** *"usa o agente criador de sites para fazer um rascunho de landing page 3D para X"*.
+- **Ver o exemplo 3D:** abra `skills/sites-imersivos-3d/assets/exemplo-ipe/site-ipe.html` com dois cliques
+  (Edge ou Chrome, com internet).
 
-### Tecnologias
-Three.js (3D), GSAP + ScrollTrigger (animação ligada à rolagem), Lenis (rolagem suave), HTML/CSS/JS sem build.
+### Organização
+| Pasta ou arquivo | O que é |
+|---|---|
+| `skills/<nome>/` | Uma skill: `SKILL.md` (o manual), `references/` (guias por assunto) e, se precisar, `assets/` (kits e modelos para copiar) |
+| `agentes/` | Os agentes |
+| `modelo-de-skill/` | Pasta-modelo para criar uma skill nova |
+| [`COMO-ADICIONAR-SKILL.md`](COMO-ADICIONAR-SKILL.md) | Passo a passo para acrescentar uma skill |
+| `instalar.ps1` / `instalar.sh` | Instaladores (Windows / macOS, Linux e Git Bash) |
 
 ---
 
 ## English
 
-A **skill** and an **agent** for [Claude Code](https://claude.com/claude-code) that teach and carry out the
-building of **immersive 3D scroll websites**: a central 3D object that grows or transforms as you scroll, giant
-headlines behind the object, a background that changes color per section, a traveling camera and charts that
-"grow" out of the 3D scene. It also builds **3D slide decks** that run in the browser.
+A collection of **skills** (manuals Claude reads on its own when the topic comes up) and **agents**
+(helpers that carry out a whole task in the background) for [Claude Code](https://claude.com/claude-code).
+One skill per topic; several can work together on the same request.
 
-The agent itself built the first version of my portfolio: [cruzpedro-dev.github.io](https://cruzpedro-dev.github.io).
-
-### What's inside
-| Folder | What it is |
+| Skill | What it does |
 |---|---|
-| `skill/sites-imersivos-3d/SKILL.md` | Main manual: workflow, rules and lessons learned |
-| `skill/sites-imersivos-3d/references/` | Tutorial, reference styles, tools, code recipes, quality checks, presentations, design and copy, accessibility, performance, publishing, security, local business, 3D models |
-| `skill/sites-imersivos-3d/assets/kit-inicial/` | Starter kit for a website (Three.js + GSAP + Lenis) |
-| `skill/sites-imersivos-3d/assets/kit-slides/` | Starter kit for a 3D presentation |
-| `skill/sites-imersivos-3d/assets/exemplo-ipe/` | Full example: an ipê tree grows as you scroll and its flowers become charts (**fictitious** company and data) |
-| `agente/criador-de-sites-imersivos.md` | Agent that builds the whole site on its own and reports back |
+| `sites-imersivos-3d` | Immersive 3D scroll websites and 3D slide decks (Three.js + GSAP + Lenis), with starter kits and a full example (a **fictitious** company) |
+| `sites-para-negocios` | Client and local-business websites: briefing, copy that sells, design, WhatsApp booking, SEO, privacy (LGPD), hosting, domain, handover |
+| `qualidade-web` | Accessibility (WCAG 2.2 AA) and performance (Core Web Vitals, images, fonts, Lighthouse) |
+| `seguranca-web` | Web security for small sites: 2FA, secrets, security headers/CSP, forms, file-upload attacks, domain and email, login and databases, incident response |
+| agent `criador-de-sites-imersivos` | Builds a whole 3D site on its own and reports back |
 
 The manuals are written in Brazilian Portuguese; Claude reads them fine and answers in your language.
 
-### See the example
-Double-click `skill/sites-imersivos-3d/assets/exemplo-ipe/site-ipe.html` (Edge or Chrome, online).
-
-### Install in Claude Code
-Clone the repo and copy the two folders as shown above (Windows or macOS/Linux).
-
-### Usage
-- **Build together, approving layer by layer:** ask Claude Code something like *"I want a 3D scroll site for my coffee shop"*. The skill kicks in automatically.
-- **Delegate:** *"use the site creator agent to draft a 3D landing page for X"*.
-
-### Stack
-Three.js, GSAP + ScrollTrigger, Lenis, plain HTML/CSS/JS (no build step).
+**Install:** clone the repo, then run `bash instalar.sh` (macOS, Linux, Git Bash) or
+`powershell -ExecutionPolicy Bypass -File .\instalar.ps1` (Windows). Run it again after each `git pull`.
+To add a skill, copy `modelo-de-skill/` into `skills/` (see `COMO-ADICIONAR-SKILL.md`).
 
 ---
 

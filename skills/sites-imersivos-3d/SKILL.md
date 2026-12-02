@@ -30,11 +30,9 @@ e comece de `assets/kit-slides/`.
 O site também precisa **servir para algo**: o 3D guia, mas o conteúdo (textos, números, botões) tem que
 ser legível e útil — a lição do site da Caixa (ver `references/estilos-de-referencia.md`).
 
-**Site bonito que não funciona não serve.** Todo site sai com texto que vende (`references/design-e-texto.md`),
-acessível (`references/acessibilidade.md`), rápido em qualquer celular (`references/robustez-e-desempenho.md`) e,
-quando for publicado, com SEO, privacidade e entrega certas (`references/publicar-e-entregar.md`) e
-**seguro** (`references/seguranca.md`: contas, chaves, cabeçalhos, formulários, envio de arquivos, domínio).
-Site de **negócio local** (lava-jato, barbearia, oficina…): siga também `references/negocio-local.md`.
+**Esta skill cuida só do visual 3D.** Use junto as outras skills da coleção: site de cliente ou negócio →
+`sites-para-negocios`; acessibilidade e velocidade → `qualidade-web`; antes de publicar, ou com formulário
+ou login → `seguranca-web`.
 
 ## Fluxo de trabalho (siga nesta ordem)
 
@@ -44,14 +42,12 @@ de login e controle o `<video>` por JavaScript para capturar quadros (receita em
 `references/qualidade-e-testes.md`, seção "Ver vídeos de referência"). Leia também a legenda: muitas vezes
 o nome do site ou das ferramentas está lá. Se mandarem o link do site, abra e role você mesmo.
 Descreva ao usuário o que viu (objeto, transições, cores, tipografia) antes de propor.
-Se o site for de um cliente ou negócio, faça antes o briefing de `references/publicar-e-entregar.md` (seção 1).
 
 ### 1. Roteiro + "prompt do projeto"
 Antes de qualquer código, escreva um `PLANEJAMENTO.md` na pasta do site com um **PROMPT DO PROJETO**
 completo (modelo pronto em `references/tutorial.md`): a ideia, o roteiro seção por seção (o que o objeto
 faz, cor do fundo, frase gigante), as camadas da tela, a técnica do objeto, a organização dos arquivos,
-as regras de qualidade e o jeito de trabalhar. Escreva o roteiro já com o texto de cada seção, seguindo
-a estrutura de `references/design-e-texto.md` (abertura com benefício, prova, oferta, ação). Isso vira o contrato do projeto e o "prompt de retomada"
+as regras de qualidade e o jeito de trabalhar. Isso vira o contrato do projeto e o "prompt de retomada"
 quando a conversa mudar. Mostre o plano ao usuário e espere o ok.
 
 ### 2. Base do projeto
@@ -66,17 +62,15 @@ quando a conversa mudar. Mostre o plano ao usuário e espere o ok.
 |---|---|---|
 | 1 | Objeto-herói básico + rolagem + fundo e frases das primeiras seções | o objeto reage à rolagem e "desfaz" ao voltar |
 | 2 | As transformações do objeto (crescer, abrir, girar) + câmera passando por pontos | cada seção tem seu momento, sem saltos |
-| 3 | Conteúdo: painéis, números, gráficos, botões (de preferência saindo do 3D), com `design-e-texto.md` | dá para ler e entender o conteúdo; um botão principal claro |
-| 4 | Acabamento: detalhes do objeto, celular, cursor, botão magnético, versão sem 3D, desempenho, acessibilidade | checklists de `qualidade-e-testes.md`, `acessibilidade.md` e `robustez-e-desempenho.md` ok |
+| 3 | Conteúdo: painéis, números, gráficos, botões (de preferência saindo do 3D) | dá para ler e entender o conteúdo; um botão principal claro |
+| 4 | Acabamento: detalhes do objeto, celular, cursor, botão magnético, versão sem 3D, desempenho e acessibilidade do 3D | checklist de `references/qualidade-e-testes.md` ok; `references/desempenho-3d.md` aplicado |
 
 Ao fim de cada camada: teste no navegador (prints em várias posições da rolagem, notebook e celular,
 console sem erros), corrija, gere a versão única, abra para o usuário, faça o commit, atualize o
 PLANEJAMENTO e **espere o ok antes da próxima camada**.
 
-### 4. Publicar e entregar (só quando o usuário pedir)
-Siga `references/publicar-e-entregar.md`: `<head>` completo (SEO e compartilhamento), formulário/WhatsApp,
-analytics sem cookies, página de Privacidade, hospedagem grátis + domínio no nome do cliente, checklist final
-e Lighthouse no celular, mais o checklist de `references/seguranca.md`. Publicar é ação externa: confirme antes.
+Publicar, só quando o usuário pedir (é ação externa: confirme antes), com as skills `sites-para-negocios` e
+`seguranca-web`.
 
 ## Decisões padrão (use, a menos que haja motivo)
 
@@ -125,12 +119,7 @@ e Lighthouse no celular, mais o checklist de `references/seguranca.md`. Publicar
 | `references/estilos-de-referencia.md` | Ao analisar ou propor um estilo: os padrões dos sites de referência e como fazer cada um |
 | `references/qualidade-e-testes.md` | Ao testar e entregar: checklist, scripts de teste, ver vídeos de referência, armadilhas |
 | `references/apresentacoes.md` | Quando o pedido for slides/apresentação: como funciona, controles, levar para PowerPoint/PDF/vídeo |
-| `references/design-e-texto.md` | No roteiro e na camada 3: estrutura do texto que vende, tipografia, cor, espaço, erros de site amador |
-| `references/acessibilidade.md` | Na camada 4: teclado, contraste, leitor de tela, reduzir movimento, como testar |
-| `references/robustez-e-desempenho.md` | Na camada 4: metas de velocidade, imagens, 3D que se adapta ao aparelho, iPhone/Safari, falhas de WebGL |
-| `references/publicar-e-entregar.md` | Site de cliente ou para publicar: briefing, SEO, formulários, LGPD, hospedagem, domínio, checklist final, entrega |
-| `references/seguranca.md` | Antes de publicar ou vender, e sempre que houver formulário, envio de arquivo, login ou banco: contas com 2FA, segredos, cabeçalhos/CSP, os 7 ataques de upload, domínio, o que fazer se invadirem |
-| `references/negocio-local.md` | Site para vender um serviço local: 3D do serviço, agendar pelo WhatsApp, painel do dono, aparecer no Google e nas IAs |
+| `references/desempenho-3d.md` | Na camada 4: 3D que se adapta ao aparelho, iPhone/Safari, WebGL perdido, o mínimo de acessibilidade do 3D |
 | `references/modelos-3d.md` | Quando precisar de um modelo 3D: foto → 3D com IA, bibliotecas, escaneamento, deixar leve |
 | `references/efeitos-premiados.md` | Ao escolher um efeito de destaque: receitas curtas dos sites premiados |
 | `assets/kit-inicial/` | Copiar para começar um site novo |

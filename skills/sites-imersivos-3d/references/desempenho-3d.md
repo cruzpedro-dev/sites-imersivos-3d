@@ -1,42 +1,16 @@
-# Robustez e desempenho (funciona em qualquer aparelho, sem travar)
+# Desempenho do 3D (funciona em qualquer aparelho, sem travar)
 
-O site premiado que trava no celular do cliente é um site ruim. Ler na camada 4 e antes de publicar.
+O site premiado que trava no celular do cliente é um site ruim. Ler na camada 4. As metas gerais de
+velocidade (tempo de abertura, imagens, fontes, Lighthouse) e a acessibilidade completa ficam na skill
+`qualidade-web`.
 
 ## Índice
-1. Metas
-2. Carregar rápido
-3. 3D que se adapta ao aparelho
-4. Celular, iPhone e Safari
-5. Quando algo dá errado
-6. Medir
+1. 3D que se adapta ao aparelho
+2. Celular, iPhone e Safari
+3. Quando algo dá errado
+4. Acessível sem perder o 3D
 
-## 1. Metas (Core Web Vitals, celular no 4G)
-| Medida | O que é | Meta |
-|---|---|---|
-| LCP | tempo até aparecer o maior elemento da primeira tela | < 2,5 s |
-| CLS | quanto a página "pula" enquanto carrega | < 0,1 |
-| INP | tempo de resposta a um toque/clique | < 200 ms |
-| Peso total da primeira tela | HTML + CSS + JS + fontes + imagens | < 1,5 MB (3D carregado depois) |
-| Quadro | tempo por quadro do 3D | < 16,7 ms (60 fps); celular fraco: < 33 ms |
-
-## 2. Carregar rápido
-- **A primeira tela aparece sem esperar o 3D**: título, subtítulo e botão em HTML/CSS; o canvas entra com
-  fade quando estiver pronto. O preloader só cobre a tela se o 3D for a abertura, e nunca passa de ~3 s
-  (depois disso, mostrar o conteúdo mesmo assim).
-- Scripts no fim do `body` ou com `defer`/`type="module"`. Bibliotecas pesadas (Three.js, modelos) só
-  quando necessárias: `import()` dinâmico.
-- Fontes: só os pesos usados, `display=swap`, `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>`.
-  Para fonte da marca hospedada no site: `.woff2` + `<link rel="preload" as="font" type="font/woff2" crossorigin>`.
-- Imagens:
-  - formato **AVIF ou WebP** (Squoosh.app converte); foto de 1600 px no máximo; ~100–200 KB cada;
-  - `width` e `height` sempre no `<img>` (evita a página pular);
-  - `loading="lazy"` em tudo abaixo da primeira tela; a imagem principal com `fetchpriority="high"`;
-  - `srcset` + `sizes` para mandar a imagem menor ao celular.
-- Seções longas fora da tela: `content-visibility: auto` com `contain-intrinsic-size`.
-- Versões fixas das bibliotecas na CDN (já é regra da skill); para produção, considerar baixar os arquivos
-  para dentro do site (não depende de CDN de terceiros).
-
-## 3. 3D que se adapta ao aparelho
+## 1. 3D que se adapta ao aparelho
 - **Nível do aparelho** na largada (barato e suficiente):
   ```js
   const fraco = navigator.hardwareConcurrency <= 4 || (navigator.deviceMemory || 8) <= 4
@@ -55,7 +29,7 @@ O site premiado que trava no celular do cliente é um site ruim. Ler na camada 4
 - Shaders compilados antes de aparecer (`renderer.compile(cena, camera)` durante o preloader): evita o
   "engasgo" na primeira vez que algo surge.
 
-## 4. Celular, iPhone e Safari
+## 2. Celular, iPhone e Safari
 - Altura da tela: usar `100svh` (menor) para a primeira tela e `100lvh`/`dvh` com cuidado; `100vh` no celular
   inclui a barra do navegador e corta conteúdo.
 - A barra de endereço que some/aparece muda a altura: o ScrollTrigger já ignora (`ignoreMobileResize`, padrão
@@ -68,7 +42,7 @@ O site premiado que trava no celular do cliente é um site ruim. Ler na camada 4
 - iPhone com "Modo de Pouca Energia" limita a 30 fps: o site precisa ficar bom a 30 fps também.
 - Testar no aparelho real (não só no simulador do navegador) antes de entregar a um cliente.
 
-## 5. Quando algo dá errado
+## 3. Quando algo dá errado
 - **Sem WebGL** (aparelho antigo, bloqueado pela empresa): detectar e mostrar a versão simples (receita 18).
   ```js
   const temWebGL = (() => { try { const c = document.createElement('canvas');
@@ -85,9 +59,14 @@ O site premiado que trava no celular do cliente é um site ruim. Ler na camada 4
   em "carregando".
 - Navegadores-alvo: Chrome/Edge, Safari (iPhone), Samsung Internet, Firefox; versões dos últimos 2 anos.
 
-## 6. Medir
-- **Lighthouse** (Edge: F12 → Lighthouse → Celular): Desempenho ≥ 80 (site 3D), ≥ 90 (site sem 3D pesado);
-  Acessibilidade ≥ 95; Boas práticas ≥ 95; SEO 100.
-- **PageSpeed Insights** (pagespeed.web.dev) depois de publicado: mostra dados de celular real.
-- Aba Performance do DevTools com "CPU 4× mais lenta" + "4G rápido" simula um celular comum.
-- Tempo por quadro: `window.__medirQuadro()` (ver `qualidade-e-testes.md`).
+## 4. Acessível sem perder o 3D (o mínimo)
+- O canvas é enfeite: `<canvas aria-hidden="true">`. Todo o conteúdo (frases, números dos painéis, textos
+  dos gráficos) existe também como **texto HTML**: leitor de tela, Google e IAs não leem o canvas.
+- Frase gigante dividida em `<span>` por letra: o texto inteiro num `aria-label` do elemento-pai e
+  `aria-hidden="true"` nos `<span>` (o leitor de tela lê "CRESCER", não "C R E S C E R").
+- `prefers-reduced-motion: reduce` (já lido em `ESTADO.reduzMovimento`, receita 1) → sem rolagem suave,
+  sem partículas/vento, sem giro contínuo, sem rolagem horizontal; as transições viram cortes ou fade curto.
+  O conteúdo continua todo lá.
+- Cursor próprio e botão magnético são enfeite: só com mouse (`@media (hover: hover)`), e o teclado
+  continua funcionando por baixo.
+- O resto (teclado, foco, contraste, formulários, como testar): skill `qualidade-web`.

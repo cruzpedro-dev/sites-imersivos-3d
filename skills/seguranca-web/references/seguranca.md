@@ -60,7 +60,7 @@ Na Cloudflare Pages e na Netlify, um arquivo `_headers` na raiz do site:
 - Conferir a nota em https://securityheaders.com e https://developer.mozilla.org/observatory (meta: A).
 
 ## 4. Bibliotecas de terceiros
-- Versão fixa sempre (regra da skill). Em produção, **baixar as bibliotecas para dentro do site**
+- Versão fixa sempre. Em produção, **baixar as bibliotecas para dentro do site**
   (`js/vendor/`): se a CDN cair ou for invadida, o site não é afetado.
 - Se continuar na CDN: `integrity` + `crossorigin` nos `<script>` clássicos (GSAP, Lenis). Gerar o hash em
   https://www.srihash.org.

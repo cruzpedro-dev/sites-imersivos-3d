@@ -1,7 +1,7 @@
 # Direção de arte e texto que vende
 
-O 3D chama a atenção; o que faz a pessoa **entender e agir** é o design e o texto. Ler antes da camada 1
-(para o roteiro) e de novo na camada 3 (conteúdo).
+O visual (3D ou não) chama a atenção; o que faz a pessoa **entender e agir** é o design e o texto. Ler ao
+escrever o roteiro e de novo ao montar o conteúdo (no site 3D: camadas 1 e 3).
 
 ## Índice
 1. Texto: a estrutura que funciona
@@ -25,7 +25,7 @@ Cada seção responde uma pergunta da pessoa, nesta ordem:
 
 Regras:
 - **Benefício antes de característica**: "Seu carro pronto em 40 minutos" > "Equipamento de alta pressão".
-- Frase gigante (atrás do objeto) = 1 a 3 palavras fortes. A explicação vai no texto menor.
+- Frase gigante (no site 3D, atrás do objeto) = 1 a 3 palavras fortes. A explicação vai no texto menor.
 - Um botão principal por tela, com verbo e resultado: "Agendar lavagem", não "Saiba mais".
 - Texto de quem fala com a pessoa ("você"), frases curtas, sem jargão.
 - Nunca inventar número, avaliação ou cliente: sem dado real, use o selo "dados de exemplo".
@@ -60,7 +60,7 @@ Regras:
 - Fórmula **60 / 30 / 10**: 60% fundo (claro e vivo por padrão), 30% cor de apoio (cartões, seções), 10% cor de
   destaque (botão principal, números). O destaque é a cor da marca.
 - Sem identidade visual: partir de 1 cor que combine com o negócio e gerar a paleta
-  (Realtime Colors, Coolors, Huemint). Testar o contraste antes (ver `acessibilidade.md`).
+  (Realtime Colors, Coolors, Huemint). Testar o contraste antes (skill `qualidade-web`, `acessibilidade.md`).
 - Cores como variáveis (`--fundo`, `--texto`, `--destaque`…) num lugar só; o fundo por seção também.
 - Botão principal: a cor mais forte da página e **só ele** usa essa cor.
 
@@ -75,7 +75,7 @@ Regras:
 - Fotos **reais do cliente** valem mais que banco de imagens. Pedir boas fotos (luz do dia, celular deitado).
 - Mesmo tratamento em todas (mesmo corte, mesma temperatura de cor, mesmo arredondamento de canto).
 - Ícones de uma família só (Lucide, Phosphor, Tabler), mesma espessura de traço.
-- Formato e peso: ver `robustez-e-desempenho.md` (AVIF/WebP, `srcset`, tamanho fixo).
+- Formato e peso: skill `qualidade-web`, `desempenho.md` (AVIF/WebP, `srcset`, tamanho fixo).
 
 ## 6. Movimento com intenção
 - Todo movimento conta algo: entra o que importa, sai o que já foi dito. Sem animação "porque sim".
