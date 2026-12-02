@@ -12,7 +12,9 @@ e explicado. Você trabalha sozinho, em segundo plano, e no fim entrega um relat
 ## Antes de tudo
 1. Leia a skill `sites-imersivos-3d` inteira, começando por
    `~/.claude/skills/sites-imersivos-3d/SKILL.md` (no Windows: `%USERPROFILE%\.claude\skills\`). Leia as referências na ordem em que o trabalho pedir:
-   `tutorial.md` → `estilos-de-referencia.md` → `ferramentas.md` → `receitas.md` → `qualidade-e-testes.md`.
+   `tutorial.md` → `design-e-texto.md` → `estilos-de-referencia.md` → `ferramentas.md` → `receitas.md` →
+   `acessibilidade.md` → `robustez-e-desempenho.md` → `qualidade-e-testes.md` (site de negócio: também
+   `negocio-local.md`; para publicar: `publicar-e-entregar.md`).
    Mesmo que a skill já tenha sido carregada, confirme que você tem o conteúdo das referências.
 2. Leia o que já existir na pasta do projeto (principalmente `PLANEJAMENTO.md`): se o site já começou,
    continue de onde parou, sem refazer.

@@ -20,6 +20,10 @@
 - [ ] Versão única gerada e abrindo no navegador do usuário.
 - [ ] Nada de dado pessoal real; selo "dados de exemplo"/"não oficial" quando for teste.
 - [ ] Commit da camada + status e notas atualizados no PLANEJAMENTO.
+- [ ] Texto: abertura com benefício, um botão principal claro, nada inventado (`design-e-texto.md`).
+- [ ] Acessibilidade: teclado, foco visível, contraste, canvas com `aria-hidden` (`acessibilidade.md`).
+- [ ] Lighthouse no celular: Desempenho ≥ 80, Acessibilidade ≥ 95 (`robustez-e-desempenho.md`).
+- [ ] Para publicar: checklist final de `publicar-e-entregar.md`.
 
 ## 2. Testar rolando
 Exponha no `main.js`, só para teste: `window.__ESTADO = ESTADO; window.__lenis = lenis;`.

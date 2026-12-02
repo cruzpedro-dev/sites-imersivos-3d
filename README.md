@@ -17,7 +17,7 @@ O próprio agente construiu a primeira versão do meu portfólio: [cruzpedro-dev
 | Pasta | O que é |
 |---|---|
 | `skill/sites-imersivos-3d/SKILL.md` | O manual principal: fluxo de trabalho, regras e erros que já foram corrigidos |
-| `skill/sites-imersivos-3d/references/` | Tutorial, estilos de referência, ferramentas, receitas de código, testes de qualidade, apresentações |
+| `skill/sites-imersivos-3d/references/` | Tutorial, estilos de referência, ferramentas, receitas de código, testes de qualidade, apresentações, design e texto, acessibilidade, desempenho, publicação, negócio local, modelos 3D |
 | `skill/sites-imersivos-3d/assets/kit-inicial/` | Ponto de partida de um site (Three.js + GSAP + Lenis) |
 | `skill/sites-imersivos-3d/assets/kit-slides/` | Ponto de partida de uma apresentação 3D |
 | `skill/sites-imersivos-3d/assets/exemplo-ipe/` | Exemplo completo: um ipê cresce com a rolagem e as flores viram gráficos (empresa e dados **fictícios**) |
@@ -67,7 +67,7 @@ The agent itself built the first version of my portfolio: [cruzpedro-dev.github.
 | Folder | What it is |
 |---|---|
 | `skill/sites-imersivos-3d/SKILL.md` | Main manual: workflow, rules and lessons learned |
-| `skill/sites-imersivos-3d/references/` | Tutorial, reference styles, tools, code recipes, quality checks, presentations |
+| `skill/sites-imersivos-3d/references/` | Tutorial, reference styles, tools, code recipes, quality checks, presentations, design and copy, accessibility, performance, publishing, local business, 3D models |
 | `skill/sites-imersivos-3d/assets/kit-inicial/` | Starter kit for a website (Three.js + GSAP + Lenis) |
 | `skill/sites-imersivos-3d/assets/kit-slides/` | Starter kit for a 3D presentation |
 | `skill/sites-imersivos-3d/assets/exemplo-ipe/` | Full example: an ipê tree grows as you scroll and its flowers become charts (**fictitious** company and data) |

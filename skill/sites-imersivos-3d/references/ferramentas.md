@@ -51,7 +51,7 @@ Nada disso precisa de conta, chave de API ou instalação.
 |---|---|
 | **GLTFLoader + DRACOLoader** (addons do Three) | Carregar um modelo `.glb` (produto, personagem) |
 | **EffectComposer + UnrealBloomPass** | Brilho forte — só em fundo escuro e com canvas opaco |
-| **SplitType** ou divisão manual em `<span>` | Revelar texto letra a letra/palavra a palavra |
+| **SplitText** (GSAP), SplitType ou divisão manual em `<span>` | Revelar texto letra a letra/palavra a palavra. Desde a versão 3.13 (2025) todos os plugins do GSAP, inclusive SplitText, são grátis; o kit usa 3.12.5, então para usar SplitText suba GSAP e ScrollTrigger juntos para a mesma versão fixa e teste |
 | **Theatre.js** | Coreografias de câmera complexas, ajustadas visualmente |
 | **Barba.js** | Transições suaves entre páginas diferentes (site de várias páginas) |
 | **Lottie / Rive** | Ícones e ilustrações animadas 2D feitas por designer |
