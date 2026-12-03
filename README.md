@@ -17,6 +17,7 @@ Cada skill cuida de **um tema**. Quando um pedido envolve vários temas, várias
 | [`sites-para-negocios`](skills/sites-para-negocios/SKILL.md) | Briefing, texto que vende, design, negócio local (WhatsApp, preço, painel do dono, aparecer no Google e nas IAs), SEO, LGPD, hospedagem, domínio, entrega ao cliente | Site para cliente, empresa ou negócio local, com ou sem 3D; publicar e entregar |
 | [`qualidade-web`](skills/qualidade-web/SKILL.md) | Acessibilidade (WCAG 2.2 AA) e velocidade (Core Web Vitals, imagens, fontes, Lighthouse) | Acabamento de qualquer site e antes de publicar; "está lento", "nota baixa no Lighthouse" |
 | [`seguranca-web`](skills/seguranca-web/SKILL.md) | Contas com 2FA, chaves fora do código, cabeçalhos/CSP, formulários, os 7 ataques de envio de arquivo, domínio e e-mail, login e banco, o que fazer se invadirem | Antes de publicar ou vender; sempre que houver formulário, envio de arquivo, login ou chave de API |
+| [`recados-entre-pcs`](skills/recados-entre-pcs/SKILL.md) | Canal de recados entre o PC do trabalho e o de casa, por um repositório privado: manda, lê e marca como lido, sem deixar passar nada do trabalho | *"manda isso pro PC de casa"*, *"tem recado?"* |
 
 ### Agentes
 | Agente | O que faz | Quando entra |
@@ -66,6 +67,7 @@ One skill per topic; several can work together on the same request.
 | `sites-para-negocios` | Client and local-business websites: briefing, copy that sells, design, WhatsApp booking, SEO, privacy (LGPD), hosting, domain, handover |
 | `qualidade-web` | Accessibility (WCAG 2.2 AA) and performance (Core Web Vitals, images, fonts, Lighthouse) |
 | `seguranca-web` | Web security for small sites: 2FA, secrets, security headers/CSP, forms, file-upload attacks, domain and email, login and databases, incident response |
+| `recados-entre-pcs` | A private Git "mailbox" between my work PC and my home PC: send, read and archive notes |
 | agent `criador-de-sites-imersivos` | Builds a whole 3D site on its own and reports back |
 
 The manuals are written in Brazilian Portuguese; Claude reads them fine and answers in your language.
