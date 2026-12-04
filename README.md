@@ -24,7 +24,7 @@ Cada skill cuida de **um tema**. Quando um pedido envolve vários temas, várias
 |---|---|---|
 | [`criador-de-sites-imersivos`](agentes/criador-de-sites-imersivos.md) | Faz um site ou apresentação 3D sozinho, de ponta a ponta, e entrega um relatório | *"usa o agente criador de sites imersivos para fazer um rascunho de X"* |
 | [`criador-de-sites-para-negocios`](agentes/criador-de-sites-para-negocios.md) | Faz sozinho um site simples (sem 3D) que vende para um negócio: texto, WhatsApp, preços, Google, LGPD. Deixa marcadores no que o cliente precisa mandar | *"usa o agente criador de sites para negócios para fazer um rascunho para a barbearia X"* |
-| [`revisor-de-sites`](agentes/revisor-de-sites.md) | Confere um site pronto antes de publicar (acessibilidade, velocidade, segurança e, se for de cliente, SEO e LGPD) e entrega a lista do que corrigir. Só corrige se você pedir | *"usa o agente revisor de sites na pasta X"*, *"revisa e já corrige o que for simples"* |
+| [`revisor-de-sites`](agentes/revisor-de-sites.md) | Confere um site ou app pronto antes de publicar: acessibilidade, velocidade, pixels e cookies, SEO, rastros de IA, licenças, segurança e LGPD; em app com login ou pagamento, a lista completa de requisitos para não ser processado. Entrega a lista do que corrigir e só corrige se você pedir | *"usa o agente revisor de sites na pasta X"*, *"revisa e já corrige o que for simples"* |
 
 O próprio agente construiu a primeira versão do meu portfólio: [cruzpedro-dev.github.io](https://cruzpedro-dev.github.io).
 
@@ -61,6 +61,24 @@ Os passos que ele segue (no Windows, `~` é `%USERPROFILE%`, ex.: `C:\Users\<nom
   cafeteria"*. As skills certas entram sozinhas.
 - **Delegar:** *"usa o agente criador de sites imersivos para fazer um rascunho de landing page 3D para X"*.
 - **Revisar antes de publicar:** *"usa o agente revisor de sites na pasta do site X"*.
+
+#### Pedido bom para um agente: a fórmula ODAF
+O agente trabalha sozinho e **não pode fazer perguntas no meio do caminho**: o que faltar no pedido ele
+assume e avisa no fim. Quanto mais completo o pedido, menos suposição. Diga quatro coisas:
+- **O**bjetivo: o que entregar (rascunho para mostrar ao cliente, site completo, revisão antes de publicar).
+- **D**ados: de onde tirar (a pasta, as fotos, o briefing, os preços, o telefone).
+- **A**ção: o que fazer e o que não fazer (ex.: "só a página inicial", "sem formulário", "só revisar").
+- **F**ormato: onde salvar e como entregar (ex.: "na pasta Desktop\barbearia", "relatório curto").
+
+Exemplos:
+> *Usa o agente criador de sites para negócios. **Objetivo:** rascunho de site para mostrar à Barbearia
+> Exemplo, com agendamento pelo WhatsApp. **Dados:** fotos e preços na pasta `Desktop\barbearia\material`;
+> fica em Betim, abre de terça a sábado. **Ação:** só a página inicial e a de Privacidade, sem formulário.
+> **Formato:** salvar em `Desktop\barbearia` e me mandar o relatório.*
+
+> *Usa o agente revisor de sites. **Objetivo:** vou entregar o site do lava-jato amanhã. **Dados:** a pasta
+> `Desktop\lava-jato\site`. **Ação:** revisa e já corrige o que for simples. **Formato:** relatório com o
+> que falta, do mais grave ao mais leve.*
 - **Ver o exemplo 3D:** abra `skills/sites-imersivos-3d/assets/exemplo-ipe/site-ipe.html` com dois cliques
   (Edge ou Chrome, com internet).
 
@@ -90,7 +108,10 @@ One skill per topic; several can work together on the same request.
 | `recados-entre-pcs` | A private Git "mailbox" between my work PC and my home PC: send, read and archive notes |
 | agent `criador-de-sites-imersivos` | Builds a whole 3D site on its own and reports back |
 | agent `criador-de-sites-para-negocios` | Builds a simple, fast small-business website (no 3D) on its own, with placeholders for the client's real data |
-| agent `revisor-de-sites` | Reviews a finished site before launch (accessibility, speed, security, SEO/privacy) and reports what to fix; fixes only when asked |
+| agent `revisor-de-sites` | Reviews a finished site or web app before launch (accessibility, speed, tracking pixels and cookies, SEO, leftover AI/draft traces, licenses, security, privacy; for apps with login or payments, a full legal and security checklist) and reports what to fix; fixes only when asked |
+
+Agents can't ask questions mid-task, so give them the four parts of a good request: **O**bjective, **D**ata,
+**A**ction and **F**ormat (the "ODAF" formula, explained in Portuguese above).
 
 The manuals are written in Brazilian Portuguese; Claude reads them fine and answers in your language.
 
