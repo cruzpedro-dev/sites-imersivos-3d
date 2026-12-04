@@ -37,6 +37,23 @@ cd skills-para-ia
 O instalador copia todas as skills para `~/.claude/skills` e todos os agentes para `~/.claude/agents`.
 Para **atualizar**, rode `git pull` e o instalador de novo. Depois, abra uma conversa nova no Claude Code.
 
+### Configurar um PC novo (é só pedir ao Claude)
+No PC novo, diga ao Claude Code: *"configura este PC pelo README do cruzpedro-dev/skills-para-ia"*.
+Os passos que ele segue (no Windows, `~` é `%USERPROFILE%`, ex.: `C:\Users\<nome>`):
+1. Baixar esta coleção em `~/skills-para-ia`, com
+   `git clone https://github.com/cruzpedro-dev/skills-para-ia.git`. Se a pasta já existir, só `git pull`.
+2. Instalar: `instalar.ps1` no Windows (`powershell -ExecutionPolicy Bypass -File .\instalar.ps1`) ou
+   `bash instalar.sh` no macOS/Linux.
+3. Baixar o canal de recados, que é **privado**, em `~/recados`, com
+   `git clone https://github.com/cruzpedro-dev/recados.git`. Se a pasta já existir, só `git pull`.
+   O GitHub pode pedir login: quem entra é o dono do PC, nunca o Claude.
+4. Se o Git deste PC não tiver nome e e-mail, configurar nos dois repositórios (`git config user.name` e
+   `git config user.email`): o nome e o e-mail **pessoal** do dono, nunca um e-mail de trabalho.
+5. Perguntar se este é o PC de casa ou o do trabalho e gravar `pc-casa` ou `pc-trabalho` no arquivo
+   `~/recados/.este-pc`. Esse arquivo fica fora do Git.
+6. Mostrar os recados pendentes para este PC, seguindo `skills/recados-entre-pcs/SKILL.md`, e lembrar o dono
+   de abrir uma conversa nova para as skills carregarem.
+
 ### Como usar
 - **Criar junto, aprovando etapa por etapa:** peça algo como *"quero um site 3D de rolagem para a minha
   cafeteria"*. As skills certas entram sozinhas.
