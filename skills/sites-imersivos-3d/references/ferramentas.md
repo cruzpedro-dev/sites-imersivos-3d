@@ -62,7 +62,7 @@ Nada disso precisa de conta, chave de API ou instalação.
 
 | Situação | Use |
 |---|---|
-| Projeto React/Next já existente | **React Three Fiber** + drei + `@react-three/postprocessing`, com GSAP/Lenis iguais |
+| Projeto React/Next já existente, ou 3D dentro de um app | **React Three Fiber** + drei (+ `@react-three/postprocessing` só com motivo), com GSAP/Lenis iguais. Guia completo: `3d-em-react.md` |
 | Designer quer montar a cena visualmente | **Spline** (exporta cena para web) — menos controle de desempenho |
 | Só animações 2D, sem 3D | GSAP + ScrollTrigger + Lenis, sem Three.js |
 | Site institucional com muitas páginas e CMS | Webflow/Framer com GSAP; o 3D entra como bloco isolado |

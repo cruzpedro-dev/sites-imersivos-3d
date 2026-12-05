@@ -32,7 +32,7 @@ num painel do dono**. Do mais simples ao mais completo:
    planilha. A planilha fica na conta do cliente; acesso só para ele.
 3. **Agenda pronta** (Cal.com, Calendly, Google Agenda): o painel é a própria agenda, com confirmação e lembrete
    automáticos.
-4. **Painel próprio com login**: só se o cliente pagar por um sistema; seguir a skill `seguranca-web` (seção 9).
+4. **Painel próprio com login**: só se o cliente pagar por um sistema (nível 3 de `escolher-a-tecnologia.md`: Next.js + Supabase); telas com a skill `visual-de-app` e segurança pelo `apps.md` da skill `seguranca-web`.
 - "O cliente recebe a mensagem na hora": e-mail automático do serviço de formulário/agenda (grátis), ou
   mensagem de saudação do WhatsApp Business quando o cliente manda a mensagem pronta. Mensagem automática
   disparada pelo site no WhatsApp exige a API oficial do WhatsApp (paga, por um provedor): só quando o cliente pedir.

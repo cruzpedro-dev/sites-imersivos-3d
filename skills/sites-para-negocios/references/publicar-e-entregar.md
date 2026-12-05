@@ -98,6 +98,11 @@ Registrar as respostas no `PLANEJAMENTO.md` (seção "O que eu quero").
   dele, não seu. Apontar o DNS para a hospedagem e ativar HTTPS (automático nas opções acima).
 - E-mail com o domínio: Zoho Mail (plano grátis) ou Google Workspace (pago), se o cliente quiser.
 - Publicar a **pasta com arquivos separados** (não a versão única), para o navegador guardar em cache cada parte.
+- **Site com build** (Astro, Next, React): ligar a hospedagem ao repositório do GitHub; ela roda o
+  `npm run build` a cada envio e publica a pasta gerada (`dist/` ou a do framework), com uma prévia para cada
+  mudança antes de ir ao ar. Variáveis secretas no painel da hospedagem, nunca no repositório.
+- **Sistema com banco ou API** (níveis 3 e 4 de `escolher-a-tecnologia.md`): banco e API também com teto de
+  gasto, backup e alertas ligados antes de entregar (skill `seguranca-web`, `apps.md`).
 
 ## 8. Checklist final antes de publicar
 - [ ] Site 3D: checklist de `qualidade-e-testes.md` da skill `sites-imersivos-3d` ok (console, prints, celular, reduzir movimento, sem 3D)

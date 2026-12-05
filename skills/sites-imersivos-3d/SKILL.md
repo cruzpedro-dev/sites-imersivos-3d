@@ -1,6 +1,6 @@
 ---
 name: sites-imersivos-3d
-description: Cria sites imersivos de rolagem com 3D e animação no nível dos sites premiados (Lusion, Awwwards) — um objeto 3D central que cresce ou se transforma conforme a pessoa rola, frases gigantes ATRÁS do objeto, fundo que muda de cor por seção, câmera que viaja, conteúdo e gráficos que "nascem" do 3D, preloader, rolagem suave. Use esta skill SEMPRE que o usuário pedir um site, landing page, portfólio, página de produto ou apresentação web "animada", "em 3D", "imersiva", "estilo Lusion", "estilo Apple", "scroll storytelling", "igual àquele vídeo/reel do Instagram", mandar referências de sites premiados ou vídeos de sites, ou mencionar Three.js, WebGL, GSAP, ScrollTrigger ou Lenis — mesmo que não diga "3D". Também cobre APRESENTAÇÕES/SLIDES com 3D que abrem no navegador (abertura de evento, pitch, aula "com efeito uau", "slides animados/em 3D", "apresentação que não pareça PowerPoint"). Também serve para continuar, ajustar ou revisar um site ou apresentação desse tipo já começado.
+description: Cria sites imersivos de rolagem com 3D e animação no nível dos sites premiados (Lusion, Awwwards) — objeto 3D central que cresce ou se transforma com a rolagem, frases gigantes ATRÁS do objeto, fundo que muda de cor, câmera que viaja, gráficos que "nascem" do 3D, preloader, rolagem suave — e APRESENTAÇÕES/SLIDES 3D no navegador. Também o 3D dentro de projetos React, Next.js ou Vite e de apps (React Three Fiber): corpo 3D, vitrine de produto, objeto numa tela de painel ou PWA. Use esta skill SEMPRE que o usuário pedir site, landing page, portfólio, página de produto ou apresentação "animada", "em 3D", "imersiva", "estilo Lusion/Apple", "scroll storytelling", "igual àquele reel", mandar referências ou vídeos de sites, ou mencionar Three.js, WebGL, GSAP, ScrollTrigger, Lenis ou React Three Fiber — mesmo sem dizer "3D"; e slides "com efeito uau" que não pareçam PowerPoint. Também para continuar, ajustar ou revisar um projeto desses.
 ---
 
 # Sites imersivos em 3D (rolagem que conta uma história)
@@ -30,9 +30,13 @@ e comece de `assets/kit-slides/`.
 O site também precisa **servir para algo**: o 3D guia, mas o conteúdo (textos, números, botões) tem que
 ser legível e útil — a lição do site da Caixa (ver `references/estilos-de-referencia.md`).
 
+**Dois caminhos de código:** o padrão é Three.js puro por CDN, sem instalar nada (os kits e o exemplo desta
+skill). Se o projeto **já é React** (Vite, Next.js) ou o 3D é **uma parte de um app** (uma tela de painel,
+um PWA), siga `references/3d-em-react.md` (React Three Fiber): os pilares e as regras de ouro são os mesmos.
+
 **Esta skill cuida só do visual 3D.** Use junto as outras skills da coleção: site de cliente ou negócio →
-`sites-para-negocios`; acessibilidade e velocidade → `qualidade-web`; antes de publicar, ou com formulário
-ou login → `seguranca-web`.
+`sites-para-negocios`; telas de app em volta do 3D → `visual-de-app`; acessibilidade e velocidade →
+`qualidade-web`; antes de publicar, ou com formulário ou login → `seguranca-web`.
 
 ## Fluxo de trabalho (siga nesta ordem)
 
@@ -76,7 +80,8 @@ Publicar, só quando o usuário pedir (é ação externa: confirme antes), com a
 
 - **Ferramentas:** Three.js (3D) + GSAP com ScrollTrigger (animação presa à rolagem) + Lenis (rolagem
   suave), tudo por CDN com versão fixa, sem instalar nada. Detalhes, versões e alternativas
-  (React Three Fiber, Spline, modelos .glb, Theatre.js) em `references/ferramentas.md`.
+  (Spline, modelos .glb, Theatre.js) em `references/ferramentas.md`. Projeto React/Next ou 3D dentro de app:
+  React Three Fiber + drei, instalados pelo npm, carregados só na tela que usa (`references/3d-em-react.md`).
 - **Arquivos separados + versão única:** desenvolva em `index.html` + `css/` + `js/` (módulos) e gere um
   HTML único com `gerar_versao_unica.py` para abrir com dois cliques, sem servidor.
 - **Objeto por código (procedural) quando ele precisa crescer ou se transformar.** Um modelo baixado
@@ -122,6 +127,7 @@ Publicar, só quando o usuário pedir (é ação externa: confirme antes), com a
 | `references/desempenho-3d.md` | Na camada 4: 3D que se adapta ao aparelho, iPhone/Safari, WebGL perdido, o mínimo de acessibilidade do 3D |
 | `references/modelos-3d.md` | Quando precisar de um modelo 3D: foto → 3D com IA, bibliotecas, escaneamento, deixar leve |
 | `references/efeitos-premiados.md` | Ao escolher um efeito de destaque: receitas curtas dos sites premiados |
+| `references/3d-em-react.md` | Projeto React/Next/Vite ou 3D dentro de app: React Three Fiber, carregar sem travar, estado sem re-desenhar o React, desempenho, acessibilidade, exemplo do corpo que acende os músculos, Next.js |
 | `assets/kit-inicial/` | Copiar para começar um site novo |
 | `assets/kit-slides/` | Copiar para começar uma apresentação (mesmo 3D, navegação por slides) |
 | `assets/exemplo-ipe/` | Exemplo completo (4 camadas, empresa fictícia "Viveiro Exemplo") para consultar como algo foi feito |

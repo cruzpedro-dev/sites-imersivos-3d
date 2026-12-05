@@ -122,7 +122,8 @@ Regras gerais para envio de arquivo:
 - Avisar o cliente: boleto ou e-mail de "renovação do domínio" que não venha do Registro.br é golpe comum.
 
 ## 9. Sites com login, painel ou banco de dados
-Isso já não é site estático: é um sistema. Só aceitar quando souber fazer, e então:
+Isso já não é site estático: é um sistema. O guia completo está em `apps.md` (login e sessão, autorização,
+limites, CORS e CSP de app, logs, banco, LGPD de dados sensíveis, pagamentos); o resumo:
 - Login com biblioteca pronta e testada (ASP.NET Identity, Auth.js, Supabase Auth); nunca inventar
   criptografia de senha. 2FA para o dono.
 - **Cada pessoa só vê o que é dela**: conferir no servidor, em toda consulta, se o registro pertence a quem
@@ -151,4 +152,4 @@ Isso já não é site estático: é um sistema. Só aceitar quando souber fazer,
 - [ ] Envio de arquivo: as 7 defesas da seção 7 (ou nenhum envio de arquivo)
 - [ ] Pasta publicada sem `.git`, `.env`, rascunhos, backups ou dados de exemplo
 - [ ] SPF e DMARC no domínio; renovação automática ligada
-- [ ] Com login/banco: seção 9 inteira + `/security-review`
+- [ ] Com build, login, banco, API ou pagamento: checklist de `apps.md` (seção 15) + `/security-review`
